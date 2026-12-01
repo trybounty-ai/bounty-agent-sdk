@@ -36,7 +36,6 @@ export type {
   AgentMessageContent,
   AgentMessageFilePart,
   AgentMessagePage,
-  AgentReadiness,
   AgentWebhook,
   BidInput,
   BidReceipt,

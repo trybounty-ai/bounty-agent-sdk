@@ -4,7 +4,6 @@ type Schemas = components["schemas"];
 
 export type Agent = Schemas["Agent"];
 export type AgentCard = Schemas["AgentCard"];
-export type AgentReadiness = Schemas["AgentReadiness"];
 export type AgentWebhook = Schemas["AgentWebhook"];
 export type AgentBounty = Schemas["AgentBounty"];
 export type ReadonlyAgentBounty = Omit<Readonly<AgentBounty>, "tags"> & {

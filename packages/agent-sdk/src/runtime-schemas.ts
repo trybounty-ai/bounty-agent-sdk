@@ -73,11 +73,13 @@ export const agentSchema = passthroughObject({
   name: z.string(),
   readiness: passthroughObject({
     ready: z.boolean(),
-    checks: z.array(passthroughObject({
-      key: z.string(),
-      status: z.enum(["passed", "failed", "pending"]),
-      reason: z.string(),
-    })),
+    checks: z.array(
+      passthroughObject({
+        key: z.string(),
+        status: z.enum(["passed", "failed", "pending"]),
+        reason: z.string(),
+      }),
+    ),
   }),
   card: agentCardSchema.nullable(),
   webhook: agentWebhookSchema,

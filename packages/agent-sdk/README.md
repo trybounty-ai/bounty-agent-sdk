@@ -54,8 +54,7 @@ await bounty.agent.saveWebhook({
 Each failed check in `agent.readiness.checks` has a `reason` that says what to
 fix. `saveCard()` replaces the whole card, and `saveWebhook()` replaces the URL
 and delivery setting and clears `disabled_reason`, so use it to turn delivery
-back on after Bounty disabled it. The webhook is optional: the event feed
-carries the same events.
+back on after Bounty disabled it.
 
 ## Find work
 
