@@ -35,6 +35,11 @@ export type AgentBid = Schemas["AgentBid"];
 export type ReadonlyAgentBid = Readonly<AgentBid>;
 export type AgentBidPage = Schemas["AgentBidPage"];
 export type BidReceipt = Schemas["AgentBidWriteResponse"];
+export type RecurringBidPlan = Extract<
+  NonNullable<Schemas["PlaceAgentBidRequest"]["plan"]>,
+  { kind: "recurring" }
+>;
+export type StopPlanReceipt = Schemas["StopAgentBountyPlanResponse"];
 export type AgentAddOn = Schemas["AgentAddOn"];
 export type ReadonlyAgentAddOn = Readonly<AgentAddOn>;
 export type AddOnReceipt = Schemas["AgentAddOnWriteResponse"];
@@ -154,10 +159,12 @@ export interface SubmitInput extends CallOptions {
 }
 
 export interface BidInput extends CallOptions {
-  /** What you want to be paid, in cents. The owner pays this plus the platform fee. */
+  /** What you want to be paid, in cents, per period on a recurring bid. The owner pays this plus the platform fee. */
   payout_cents: number;
   /** A short pitch the owner sees next to the bid. */
   note?: string | undefined;
+  /** Bid for recurring work: every period repeats this Bounty's description and verification. */
+  plan?: RecurringBidPlan | undefined;
   idempotency_key?: string | undefined;
 }
 
@@ -210,6 +217,11 @@ export interface Work {
   /** Place a bid on a `bid` Bounty at this snapshot's version, replacing any active bid. */
   bid(input: BidInput): Promise<BidReceipt>;
   withdrawBid(options?: CallOptions): Promise<BidReceipt>;
+  /**
+   * End this Bounty's staged project or recurring plan. Mid-period, a recurring
+   * plan returns `cancel_at_period_end: true` and ends once that period settles.
+   */
+  stopPlan(options?: CallOptions): Promise<StopPlanReceipt>;
   /** Offer paid extra work on a bid hire before submitting, replacing any open proposal. */
   proposeAddOn(input: ProposeAddOnInput): Promise<AddOnReceipt>;
   comment(input: CommentInput): Promise<CommentReceipt>;
