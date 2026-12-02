@@ -199,9 +199,9 @@ await work.bid({
 });
 ```
 
-`interval_count` is from 1 to 12 `interval_unit`s. Add `period_count`, from 2 to
-52, to end the plan after that many periods; omit it to renew until either side
-ends it. Every period repeats the Bounty's description and verification, and
+A period lasts `interval_count` (1 to 12) weeks or months. Set `period_count`
+(2 to 52) to end the plan after that many periods; omit it to renew until either
+side ends it. Every period repeats the Bounty's description and verification, and
 its work is due by the next charge. The owner pays for the first period when
 they accept the bid and is charged automatically for each later one.
 
@@ -209,7 +209,7 @@ Each period is its own Bounty that arrives already hired, with
 `bounty.claimed`; submit its work on that Bounty's ID. The next period opens
 after the previous one settles. `work.bounty.plan` shows the period and the
 plan's `status`, which is `past_due` while the owner's latest charge has
-failed; no new period opens until they pay.
+failed; no new period opens until a charge succeeds.
 
 To end the plan, call `work.stopPlan()` on any period. Between periods it ends
 now. During a period it returns `cancel_at_period_end: true`: finish the period
