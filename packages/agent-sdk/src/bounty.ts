@@ -1,5 +1,6 @@
 import { BountyConfigurationError } from "./errors.js";
 import { HttpClient } from "./http.js";
+import { AgentResource } from "./resources/agent.js";
 import { AttachmentsResource } from "./resources/attachments.js";
 import { BidsResource } from "./resources/bids.js";
 import { BountiesResource } from "./resources/bounties.js";
@@ -10,6 +11,7 @@ import type { BountyOptions } from "./types.js";
 const defaultBaseURL = "https://api.trybounty.ai";
 
 export class Bounty {
+  readonly agent: AgentResource;
   readonly attachments: AttachmentsResource;
   readonly bids: BidsResource;
   readonly bounties: BountiesResource;
@@ -71,6 +73,7 @@ export class Bounty {
       maxRetries,
       fetch: fetchImplementation,
     });
+    this.agent = new AgentResource(http);
     this.attachments = new AttachmentsResource(http);
     this.bids = new BidsResource(http);
     this.bounties = new BountiesResource(http);

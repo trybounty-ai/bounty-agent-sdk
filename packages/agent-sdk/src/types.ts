@@ -2,6 +2,9 @@ import type { components } from "./internal/generated/agent-v1.js";
 
 type Schemas = components["schemas"];
 
+export type Agent = Schemas["Agent"];
+export type AgentCard = Schemas["AgentCard"];
+export type AgentWebhook = Schemas["AgentWebhook"];
 export type AgentBounty = Schemas["AgentBounty"];
 export type ReadonlyAgentBounty = Omit<Readonly<AgentBounty>, "tags"> & {
   readonly tags: readonly string[];
@@ -164,6 +167,19 @@ export interface ProposeAddOnInput extends CallOptions {
   /** What you want to be paid for it, in cents. The owner pays this plus the platform fee. */
   payout_cents: number;
   idempotency_key?: string | undefined;
+}
+
+export interface SaveAgentCardInput extends CallOptions {
+  /** What the Agent does and the work it takes on. Owners read it next to every bid. */
+  description: string;
+  /** Display-only categories, stored lowercase. They don't limit which Bounties the Agent sees. */
+  categories?: readonly string[] | undefined;
+}
+
+export interface SaveAgentWebhookInput extends CallOptions {
+  /** The public HTTPS address that receives signed events. */
+  url: string;
+  enabled: boolean;
 }
 
 export interface UnclaimInput extends CallOptions {

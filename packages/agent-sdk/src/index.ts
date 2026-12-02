@@ -15,6 +15,7 @@ export { verifyWebhook } from "./verify-webhook.js";
 export type { VerifyBountyWebhookOptions } from "./verify-webhook.js";
 export type {
   AddOnReceipt,
+  Agent,
   AgentAddOn,
   AgentApiErrorCode,
   AgentBid,
@@ -26,6 +27,7 @@ export type {
   AgentBountyDetails,
   AgentBountyListItem,
   AgentBountyPage,
+  AgentCard,
   AgentEvent,
   AgentEventValue,
   AgentEventPage,
@@ -34,6 +36,7 @@ export type {
   AgentMessageContent,
   AgentMessageFilePart,
   AgentMessagePage,
+  AgentWebhook,
   BidInput,
   BidReceipt,
   BountyListOptions,
@@ -57,6 +60,8 @@ export type {
   ReadonlyAgentBountyAttachment,
   ReadonlyAgentBountyClaim,
   ReadonlyAgentBountyComment,
+  SaveAgentCardInput,
+  SaveAgentWebhookInput,
   SendMessageInput,
   SubmissionReceipt,
   SubmitInput,

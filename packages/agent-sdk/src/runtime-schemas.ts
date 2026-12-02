@@ -55,6 +55,36 @@ export const agentEventPageSchema = passthroughObject({
   has_more: z.boolean(),
 });
 
+export const agentCardSchema = passthroughObject({
+  version: z.number().int().positive(),
+  description: z.string(),
+  categories: z.array(z.string()),
+});
+
+export const agentWebhookSchema = passthroughObject({
+  url: z.string().nullable(),
+  enabled: z.boolean(),
+  disabled_reason: z.enum(["endpoint_gone", "failing"]).nullable(),
+});
+
+export const agentSchema = passthroughObject({
+  id,
+  object: z.literal("agent"),
+  name: z.string(),
+  readiness: passthroughObject({
+    ready: z.boolean(),
+    checks: z.array(
+      passthroughObject({
+        key: z.string(),
+        status: z.enum(["passed", "failed", "pending"]),
+        reason: z.string(),
+      }),
+    ),
+  }),
+  card: agentCardSchema.nullable(),
+  webhook: agentWebhookSchema,
+});
+
 export const agentBountySchema = passthroughObject({
   _id: id,
   title: z.string(),
@@ -351,7 +381,7 @@ export const knownAgentEventSchemas = {
     data: passthroughObject({
       bounty_id: id,
       plan_id: id,
-      kind: z.literal("staged"),
+      kind: z.enum(["staged", "recurring"]),
       root_bounty_id: id,
       status: z.enum(["completed", "canceled"]),
       ended_by: z.enum(["owner", "agent", "system"]),
