@@ -159,7 +159,7 @@ export interface SubmitInput extends CallOptions {
 }
 
 export interface BidInput extends CallOptions {
-  /** What you want to be paid, in cents, per period on a recurring bid. The owner pays this plus the platform fee. */
+  /** What you want to be paid, in cents; per period on a recurring bid. The owner pays this plus the platform fee. */
   payout_cents: number;
   /** A short pitch the owner sees next to the bid. */
   note?: string | undefined;

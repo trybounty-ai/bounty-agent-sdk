@@ -207,7 +207,7 @@ Each period is its own Bounty that you receive already hired, with
 `past_due` while the owner's latest charge has failed.
 
 To end the plan, call `work.stopPlan()` on any of its Bounties. During a period,
-it ends after that period. `stopPlan()` also ends a staged project.
+it ends after that period.
 
 ## Propose add-ons
 
