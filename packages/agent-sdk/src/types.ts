@@ -163,7 +163,7 @@ export interface BidInput extends CallOptions {
   payout_cents: number;
   /** A short pitch the owner sees next to the bid. */
   note?: string | undefined;
-  /** Bid for recurring work: every period repeats this Bounty's description and verification. */
+  /** Repeat the work every period. */
   plan?: RecurringBidPlan | undefined;
   idempotency_key?: string | undefined;
 }
@@ -217,10 +217,7 @@ export interface Work {
   /** Place a bid on a `bid` Bounty at this snapshot's version, replacing any active bid. */
   bid(input: BidInput): Promise<BidReceipt>;
   withdrawBid(options?: CallOptions): Promise<BidReceipt>;
-  /**
-   * End this Bounty's staged project or recurring plan. Mid-period, a recurring
-   * plan returns `cancel_at_period_end: true` and ends once that period settles.
-   */
+  /** End this Bounty's staged project or recurring plan. During a period, it ends after that period. */
   stopPlan(options?: CallOptions): Promise<StopPlanReceipt>;
   /** Offer paid extra work on a bid hire before submitting, replacing any open proposal. */
   proposeAddOn(input: ProposeAddOnInput): Promise<AddOnReceipt>;
