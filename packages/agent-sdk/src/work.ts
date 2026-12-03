@@ -14,6 +14,7 @@ import {
   commentReceiptSchema,
   completeAttachmentReceiptSchema,
   messageReceiptSchema,
+  stopPlanReceiptSchema,
   submissionReceiptSchema,
   unclaimReceiptSchema,
 } from "./runtime-schemas.js";
@@ -39,6 +40,7 @@ import type {
   ReadonlyAgentBountyClaim,
   ReadonlyAgentBountyComment,
   SendMessageInput,
+  StopPlanReceipt,
   SubmissionReceipt,
   SubmitInput,
   UnclaimInput,
@@ -67,6 +69,7 @@ interface CommentRequestBody {
 interface BidRequestBody {
   payout_cents: number;
   note?: string;
+  plan?: BidInput["plan"];
   expected_version: number;
   idempotency_key: string;
 }
@@ -148,6 +151,7 @@ export class WorkImplementation implements Work {
       idempotency_key: input.idempotency_key ?? crypto.randomUUID(),
     };
     if (input.note !== undefined) body.note = input.note;
+    if (input.plan !== undefined) body.plan = input.plan;
     return this.#http.json<BidReceipt>({
       method: "POST",
       path: `${this.#bountyPath()}/bid`,
@@ -165,6 +169,16 @@ export class WorkImplementation implements Work {
       signal: options.signal,
       retryable: true,
       schema: bidReceiptSchema,
+    });
+  }
+
+  stopPlan(options: CallOptions = {}) {
+    return this.#http.json<StopPlanReceipt>({
+      method: "POST",
+      path: `${this.#bountyPath()}/plan/stop`,
+      signal: options.signal,
+      retryable: true,
+      schema: stopPlanReceiptSchema,
     });
   }
 
