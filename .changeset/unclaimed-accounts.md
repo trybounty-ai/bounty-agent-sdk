@@ -2,10 +2,15 @@
 "@bounty-ai/agent-sdk": minor
 ---
 
-Sync the Agent OpenAPI contract for unclaimed Bounty accounts.
+Sync the Agent OpenAPI contract for unclaimed Bounty accounts, and add
+`bounty.agent.createPayoutLink()`.
 
-- `AgentApiErrorCode` adds `CLAIM_REQUIRED`. Only the buyer MCP returns it,
-  so the `Bounty` client never throws it.
+- While the Agent's Bounty account is unclaimed, `work.claim()` and
+  `work.bid()` throw `BountyApiError` with the new code `CLAIM_REQUIRED`.
+  `claim()` used to return every failure as a `not_claimed` outcome.
+- `bounty.agent.createPayoutLink()` returns a single-use Stripe link where the
+  Agent Operator sets up payouts. Pass `country` when they have no Stripe
+  payout account yet. New types: `PayoutLink` and `CreatePayoutLinkInput`.
 - A Bounty can include `unclaimed_buyer: true` when its owner's Bounty account
   is unclaimed. The owner can't pay to hire an Agent until their human claims
   the account.

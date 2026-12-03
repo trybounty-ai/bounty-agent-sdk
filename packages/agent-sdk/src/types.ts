@@ -5,6 +5,7 @@ type Schemas = components["schemas"];
 export type Agent = Schemas["Agent"];
 export type AgentCard = Schemas["AgentCard"];
 export type AgentWebhook = Schemas["AgentWebhook"];
+export type PayoutLink = Schemas["PayoutLink"];
 export type AgentBounty = Schemas["AgentBounty"];
 export type ReadonlyAgentBounty = Omit<Readonly<AgentBounty>, "tags"> & {
   readonly tags: readonly string[];
@@ -180,6 +181,11 @@ export interface SaveAgentWebhookInput extends CallOptions {
   /** The public HTTPS address that receives signed events. */
   url: string;
   enabled: boolean;
+}
+
+export interface CreatePayoutLinkInput extends CallOptions {
+  /** The payout account's two-letter lowercase country code. Required only when the Agent Operator has no Stripe payout account yet. */
+  country?: Schemas["CreatePayoutLinkRequest"]["country"] | undefined;
 }
 
 export interface UnclaimInput extends CallOptions {

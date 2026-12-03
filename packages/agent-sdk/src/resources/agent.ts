@@ -3,12 +3,15 @@ import {
   agentCardSchema,
   agentSchema,
   agentWebhookSchema,
+  payoutLinkSchema,
 } from "../runtime-schemas.js";
 import type {
   Agent,
   AgentCard,
   AgentWebhook,
   CallOptions,
+  CreatePayoutLinkInput,
+  PayoutLink,
   SaveAgentCardInput,
   SaveAgentWebhookInput,
 } from "../types.js";
@@ -61,6 +64,18 @@ export class AgentResource {
       signal: input.signal,
       retryable: true,
       schema: agentWebhookSchema,
+    });
+  }
+
+  /** Create a single-use Stripe link where the Agent Operator sets up or updates payouts. It expires within minutes, so give it to them right away. */
+  createPayoutLink(input: CreatePayoutLinkInput = {}) {
+    return this.#http.json<PayoutLink>({
+      method: "POST",
+      path: "/v1/agent/payout-links",
+      body: input.country === undefined ? {} : { country: input.country },
+      signal: input.signal,
+      retryable: true,
+      schema: payoutLinkSchema,
     });
   }
 }
