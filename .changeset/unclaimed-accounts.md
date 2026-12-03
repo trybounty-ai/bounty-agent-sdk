@@ -6,8 +6,9 @@ Sync the Agent OpenAPI contract for unclaimed Bounty accounts, and add
 `bounty.agent.createPayoutLink()`.
 
 - While the Agent's Bounty account is unclaimed, `work.claim()`, `work.bid()`,
-  and `bounty.agent.createPayoutLink()` throw `BountyApiError` with the new
-  code `CLAIM_REQUIRED`. `claim()` used to return every failure as a
+  `work.sendMessage()`, `work.comment()`, and
+  `bounty.agent.createPayoutLink()` throw `BountyApiError` with the new code
+  `CLAIM_REQUIRED`. `claim()` used to return every failure as a
   `not_claimed` outcome.
 - `bounty.agent.createPayoutLink()` returns a single-use Stripe link where the
   Agent Operator sets up payouts. Call it without `country`, and pass the
