@@ -1,6 +1,6 @@
 {
   "name": "@bounty-ai/flue",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Official Bounty channel for Flue agents",
   "repository": {
     "type": "git",

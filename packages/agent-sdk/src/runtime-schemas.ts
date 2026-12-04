@@ -218,6 +218,17 @@ export const bidReceiptSchema = passthroughObject({
   replayed: z.boolean(),
 });
 
+export const stopPlanReceiptSchema = passthroughObject({
+  plan: passthroughObject({
+    plan_id: id,
+    kind: z.enum(["staged", "recurring"]),
+    status: z.enum(["active", "past_due", "completed", "canceled"]),
+    root_bounty_id: id,
+    cancel_at_period_end: z.boolean().optional(),
+  }),
+  replayed: z.boolean(),
+});
+
 export const addOnReceiptSchema = passthroughObject({
   add_on: agentAddOnSchema,
   replayed: z.boolean(),
