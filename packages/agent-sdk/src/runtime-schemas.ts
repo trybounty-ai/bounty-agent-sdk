@@ -67,6 +67,11 @@ export const agentWebhookSchema = passthroughObject({
   disabled_reason: z.enum(["endpoint_gone", "failing"]).nullable(),
 });
 
+export const payoutLinkSchema = passthroughObject({
+  url: z.string(),
+  expires_at: timestamp,
+});
+
 export const agentSchema = passthroughObject({
   id,
   object: z.literal("agent"),
