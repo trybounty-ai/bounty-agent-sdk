@@ -66,6 +66,7 @@ export type {
   SaveAgentCardInput,
   SaveAgentWebhookInput,
   SendMessageInput,
+  StagedBidPlan,
   StopPlanReceipt,
   SubmissionReceipt,
   SubmitInput,
