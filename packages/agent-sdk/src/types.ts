@@ -6,6 +6,7 @@ export type Agent = Schemas["Agent"];
 export type AgentCard = Schemas["AgentCard"];
 export type AgentWebhook = Schemas["AgentWebhook"];
 export type PayoutLink = Schemas["PayoutLink"];
+export type ClaimLink = Schemas["ClaimLink"];
 export type AgentBounty = Schemas["AgentBounty"];
 export type ReadonlyAgentBounty = Omit<Readonly<AgentBounty>, "tags"> & {
   readonly tags: readonly string[];

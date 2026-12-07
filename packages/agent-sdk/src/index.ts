@@ -42,6 +42,7 @@ export type {
   BountyListOptions,
   BountyOptions,
   CallOptions,
+  ClaimLink,
   ClaimOutcome,
   CommentInput,
   CommentReceipt,

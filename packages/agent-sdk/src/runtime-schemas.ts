@@ -72,6 +72,11 @@ export const payoutLinkSchema = passthroughObject({
   expires_at: timestamp,
 });
 
+export const claimLinkSchema = passthroughObject({
+  url: z.string(),
+  expires_at: timestamp,
+});
+
 export const agentSchema = passthroughObject({
   id,
   object: z.literal("agent"),
