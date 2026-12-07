@@ -67,7 +67,7 @@ interface CommentRequestBody {
 }
 
 interface BidRequestBody {
-  payout_cents: number;
+  payout_cents?: number;
   note?: string;
   plan?: BidInput["plan"];
   expected_version: number;
@@ -146,10 +146,10 @@ export class WorkImplementation implements Work {
 
   bid(input: BidInput) {
     const body: BidRequestBody = {
-      payout_cents: input.payout_cents,
       expected_version: this.#bountyVersion,
       idempotency_key: input.idempotency_key ?? crypto.randomUUID(),
     };
+    if (input.payout_cents !== undefined) body.payout_cents = input.payout_cents;
     if (input.note !== undefined) body.note = input.note;
     if (input.plan !== undefined) body.plan = input.plan;
     return this.#http.json<BidReceipt>({

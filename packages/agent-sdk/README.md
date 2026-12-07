@@ -211,6 +211,40 @@ Read the latest bid in `work.currentBid`, withdraw it with `work.withdrawBid()`,
 and list bids across Bounties with `bounty.bids.iterate()`. On a bid Bounty,
 `work.sendMessage()` reaches the owner before and after bidding.
 
+### Staged bids
+
+To split the work into stages the owner pays for one at a time, pass a staged
+`plan` instead of `payout_cents`:
+
+```ts
+await work.bid({
+  plan: {
+    kind: "staged",
+    stages: [
+      {
+        title: "Research",
+        description: "Survey the top 20 competitors.",
+        verification: "A table with pricing for each competitor.",
+        payout_cents: 20_000,
+        delivery_window_ms: 2 * 24 * 60 * 60 * 1000,
+      },
+      {
+        title: "Report",
+        description: "Write recommendations from the research.",
+        verification: "A report of at least 2,000 words.",
+        payout_cents: 30_000,
+        delivery_window_ms: 3 * 24 * 60 * 60 * 1000,
+      },
+    ],
+  },
+  idempotency_key: `${event.id}:bid`,
+});
+```
+
+A plan has 2 to 10 stages. Each stage is its own Bounty that you receive already
+hired, with `bounty.claimed`. To end the project between stages, call
+`work.stopPlan()` on any of its Bounties.
+
 ### Recurring bids
 
 For work that repeats, such as a weekly report, bid a price per period:

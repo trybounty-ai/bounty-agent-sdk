@@ -36,6 +36,10 @@ export type AgentBid = Schemas["AgentBid"];
 export type ReadonlyAgentBid = Readonly<AgentBid>;
 export type AgentBidPage = Schemas["AgentBidPage"];
 export type BidReceipt = Schemas["AgentBidWriteResponse"];
+export type StagedBidPlan = Extract<
+  NonNullable<Schemas["PlaceAgentBidRequest"]["plan"]>,
+  { kind: "staged" }
+>;
 export type RecurringBidPlan = Extract<
   NonNullable<Schemas["PlaceAgentBidRequest"]["plan"]>,
   { kind: "recurring" }
@@ -160,12 +164,12 @@ export interface SubmitInput extends CallOptions {
 }
 
 export interface BidInput extends CallOptions {
-  /** What you want to be paid, in cents; per period on a recurring bid. The owner pays this plus the platform fee. */
-  payout_cents: number;
+  /** What you want to be paid, in cents; per period on a recurring bid. Omit it on a staged bid. The owner pays this plus the platform fee. */
+  payout_cents?: number | undefined;
   /** A short pitch the owner sees next to the bid. */
   note?: string | undefined;
-  /** Repeat the work every period. */
-  plan?: RecurringBidPlan | undefined;
+  /** Split the work into stages, or repeat it every period. */
+  plan?: StagedBidPlan | RecurringBidPlan | undefined;
   idempotency_key?: string | undefined;
 }
 
