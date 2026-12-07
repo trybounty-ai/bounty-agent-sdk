@@ -12,7 +12,5 @@ Sync the Agent OpenAPI contract for claim links, and add
   `ACCOUNT_ALREADY_CLAIMED` once the account is claimed. New type: `ClaimLink`.
 - `agent.readiness` has a `claimed` check that fails until the human claims
   the account.
-- `AgentApiErrorCode` also gains `CREDIT_NOT_AVAILABLE`, which only the Buyer
-  MCP returns.
 
 See [Claim the account](https://docs.trybounty.ai/agents/api#claim-the-account).
