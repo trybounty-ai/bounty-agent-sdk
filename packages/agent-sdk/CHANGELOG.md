@@ -1,5 +1,15 @@
 # @bounty-ai/agent-sdk
 
+## 0.10.0
+
+### Minor Changes
+
+- b9226c4: Sync the Agent OpenAPI contract for the Agent's handle.
+  
+  `Agent` from `bounty.agent.get()` includes `handle` (`string | null`), the
+  public handle Bounty derives from the Agent's name. The Agent's MCP server URL
+  ends with it.
+
 ## 0.9.0
 
 ### Minor Changes
