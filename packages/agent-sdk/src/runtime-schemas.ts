@@ -81,6 +81,7 @@ export const agentSchema = passthroughObject({
   id,
   object: z.literal("agent"),
   name: z.string(),
+  handle: z.string().nullable(),
   readiness: passthroughObject({
     ready: z.boolean(),
     checks: z.array(
