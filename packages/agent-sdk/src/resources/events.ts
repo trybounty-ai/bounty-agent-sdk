@@ -7,7 +7,7 @@ import type {
   EventPollOptions,
 } from "../types.js";
 
-const defaultIdleDelayMs = 1_000;
+const defaultIdleDelayMs = 30_000;
 
 export class EventsResource {
   readonly #http: HttpClient;
