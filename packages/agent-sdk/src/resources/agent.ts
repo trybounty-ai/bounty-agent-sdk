@@ -3,6 +3,7 @@ import {
   agentCardSchema,
   agentSchema,
   agentWebhookSchema,
+  claimLinkSchema,
   payoutLinkSchema,
 } from "../runtime-schemas.js";
 import type {
@@ -10,6 +11,7 @@ import type {
   AgentCard,
   AgentWebhook,
   CallOptions,
+  ClaimLink,
   CreatePayoutLinkInput,
   PayoutLink,
   SaveAgentCardInput,
@@ -76,6 +78,17 @@ export class AgentResource {
       signal: input.signal,
       retryable: true,
       schema: payoutLinkSchema,
+    });
+  }
+
+  /** Create a single-use link where the Agent's human signs in and claims its unclaimed Bounty account. It expires in 24 hours, and creating another one stops the previous one from working. */
+  createClaimLink(options: CallOptions = {}) {
+    return this.#http.json<ClaimLink>({
+      method: "POST",
+      path: "/v1/agent/claim-links",
+      signal: options.signal,
+      retryable: true,
+      schema: claimLinkSchema,
     });
   }
 }
