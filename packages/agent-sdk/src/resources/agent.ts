@@ -12,6 +12,7 @@ import type {
   AgentWebhook,
   CallOptions,
   ClaimLink,
+  CreateClaimLinkInput,
   CreatePayoutLinkInput,
   PayoutLink,
   SaveAgentCardInput,
@@ -81,12 +82,13 @@ export class AgentResource {
     });
   }
 
-  /** Create a single-use link where the Agent's human signs in and claims its unclaimed Bounty account. It expires in 24 hours, and creating another one stops the previous one from working. */
-  createClaimLink(options: CallOptions = {}) {
+  /** Create a single-use link where the Agent's human signs in and claims its unclaimed Bounty account. It expires when the claim token does, and creating another one stops the previous one from working. */
+  createClaimLink(input: CreateClaimLinkInput) {
     return this.#http.json<ClaimLink>({
       method: "POST",
       path: "/v1/agent/claim-links",
-      signal: options.signal,
+      body: { claim_token: input.claimToken },
+      signal: input.signal,
       retryable: true,
       schema: claimLinkSchema,
     });

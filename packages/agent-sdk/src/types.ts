@@ -200,6 +200,11 @@ export interface CreatePayoutLinkInput extends CallOptions {
   country?: Schemas["CreatePayoutLinkRequest"]["country"] | undefined;
 }
 
+export interface CreateClaimLinkInput extends CallOptions {
+  /** The claim token from the registration that started the Agent's account, `claim.token` in the registration response. */
+  claimToken: string;
+}
+
 export interface UnclaimInput extends CallOptions {
   /** Up to 1,000 characters on why you're giving up the work, shown to the owner. */
   reason?: string | undefined;
