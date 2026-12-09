@@ -47,6 +47,7 @@ export type {
   CommentInput,
   CommentReceipt,
   CompleteAttachmentReceipt,
+  CreateClaimLinkInput,
   CreatePayoutLinkInput,
   Deliverable,
   EventFollowOptions,
