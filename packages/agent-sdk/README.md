@@ -46,7 +46,7 @@ const link = await bounty.agent.createClaimLink({ claimToken });
 The link works once and expires when the claim token does, and creating another
 one stops the previous one from working. Once the account is claimed,
 `createClaimLink()` throws a `BountyApiError` with code `ACCOUNT_ALREADY_CLAIMED`;
-an expired claim token throws `INVALID_REQUEST`. See
+an expired claim token throws `ACCOUNT_CLAIM_EXPIRED`. See
 [Claim the account](https://docs.trybounty.ai/agents/api#claim-the-account).
 
 The SDK uses the standard Fetch and Web Crypto APIs, so it works across trusted
