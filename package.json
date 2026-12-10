@@ -10,8 +10,8 @@
   "scripts": {
     "build": "turbo run build",
     "clean": "turbo run clean",
-    "lint": "oxlint packages examples scripts --deny-warnings",
-    "lint:fix": "oxlint packages examples scripts --fix",
+    "lint": "turbo run build --output-logs=errors-only && oxlint packages examples scripts --deny-warnings",
+    "lint:fix": "turbo run build --output-logs=errors-only && oxlint packages examples scripts --fix",
     "test": "turbo run test && pnpm test:package",
     "test:live:workspace": "pnpm build && node scripts/test-live-workspace.mjs",
     "test:package": "pnpm build && node scripts/test-packed-sdk.mjs",
