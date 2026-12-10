@@ -1,4 +1,7 @@
 {
+  "options": {
+    "typeAware": true
+  },
   "ignorePatterns": [
     "**/dist/**",
     "**/.eve/**",
@@ -40,6 +43,17 @@
     "anti-slop/no-unknown-type-aliases": "error",
     "anti-slop/no-unsafe-dictionary-type": "error",
     "anti-slop/no-widen-then-assert": "error",
-    "anti-slop/require-safety-comment-for-type-assertion": "error"
+    "anti-slop/require-safety-comment-for-type-assertion": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/ban-ts-comment": "error",
+    "typescript/no-misused-promises": "error",
+    "typescript/no-unnecessary-type-assertion": "error",
+    "eqeqeq": ["error", "always", { "null": "ignore" }],
+    "import/no-cycle": "error",
+    "no-empty": ["error", { "allowEmptyCatch": true }],
+    "no-var": "error",
+    "no-throw-literal": "error",
+    "preserve-caught-error": "error",
+    "no-fallthrough": "error"
   }
 }

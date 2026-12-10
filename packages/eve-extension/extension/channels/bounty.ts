@@ -23,8 +23,8 @@ const BOUNTY_FILE_URL_PROTOCOL = "bounty-file:";
 const MAX_HANDLED_EVENTS = 10_000;
 
 export interface BountyChannelDependencies {
-  verify(request: Request): Promise<AgentEvent>;
-  download(attachmentId: string, options?: CallOptions): Promise<Response>;
+  verify: (request: Request) => Promise<AgentEvent>;
+  download: (attachmentId: string, options?: CallOptions) => Promise<Response>;
 }
 
 const defaultDependencies: BountyChannelDependencies = {

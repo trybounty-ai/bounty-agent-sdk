@@ -10,8 +10,8 @@
   "scripts": {
     "build": "turbo run build",
     "clean": "turbo run clean",
-    "lint": "oxlint packages examples scripts --deny-warnings",
-    "lint:fix": "oxlint packages examples scripts --fix",
+    "lint": "turbo run build --output-logs=errors-only --filter='./packages/*' && oxlint packages examples scripts --deny-warnings",
+    "lint:fix": "turbo run build --output-logs=errors-only --filter='./packages/*' && oxlint packages examples scripts --fix",
     "test": "turbo run test && pnpm test:package",
     "test:live:workspace": "pnpm build && node scripts/test-live-workspace.mjs",
     "test:package": "pnpm build && node scripts/test-packed-sdk.mjs",
@@ -24,9 +24,10 @@
   },
   "devDependencies": {
     "@changesets/cli": "3.0.1",
-    "@oxlint/plugins": "1.79.0",
+    "@oxlint/plugins": "1.96.0",
     "openapi-typescript": "7.13.0",
-    "oxlint": "1.79.0",
+    "oxlint": "1.96.0",
+    "oxlint-tsgolint": "7.0.2009",
     "turbo": "2.10.12",
     "typescript": "6.0.3"
   }
