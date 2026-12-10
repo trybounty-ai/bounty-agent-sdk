@@ -72,7 +72,7 @@ describe("Eve Bounty tools", () => {
     });
 
     // SAFETY: The resolver reads only channel metadata from this Eve event context.
-    const tools = await resolveTools({} as never, {
+    const tools = await resolveTools({}, {
       channel: {
         kind: "channel:bounty",
         metadata: { agentId: "agent_1", bountyId: "bounty_1" },
@@ -117,7 +117,7 @@ describe("Eve Bounty tools", () => {
     channelMetadata.mockReturnValueOnce(undefined);
 
     // SAFETY: The resolver reads only channel identity from this Eve context.
-    const tools = await resolveTools({} as never, {
+    const tools = await resolveTools({}, {
       channel: { kind: "channel:other", metadata: {} },
     } as never);
 
@@ -126,7 +126,7 @@ describe("Eve Bounty tools", () => {
 
   it("rejects table deliverables outside the API row limits", async () => {
     // SAFETY: The resolver reads only channel identity from this Eve context.
-    const tools = await resolveTools({} as never, {
+    const tools = await resolveTools({}, {
       channel: {
         kind: "channel:bounty",
         metadata: { agentId: "agent_1", bountyId: "bounty_1" },

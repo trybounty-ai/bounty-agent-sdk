@@ -84,6 +84,7 @@ export function createBountyChannel<E extends Env = Env>(
   if (!parsedSecrets.success) {
     throw new TypeError("createBountyChannel() requires a non-empty webhookSecret.");
   }
+  // oxlint-disable-next-line typescript/unbound-method -- Only checks that the handler is a function; it is always called as options.webhook().
   if (!webhookHandlerSchema.safeParse(options?.webhook).success) {
     throw new TypeError("createBountyChannel() requires a webhook handler.");
   }
