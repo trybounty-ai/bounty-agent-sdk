@@ -21,12 +21,7 @@
     ".windsurf/**",
     "tools/oxlint/anti-slop/**"
   ],
-  "plugins": [
-    "typescript",
-    "unicorn",
-    "oxc",
-    "import"
-  ],
+  "plugins": ["typescript", "unicorn", "oxc", "import"],
   "jsPlugins": [
     {
       "name": "anti-slop",
@@ -53,20 +48,9 @@
     "typescript/ban-ts-comment": "error",
     "typescript/no-misused-promises": "error",
     "typescript/no-unnecessary-type-assertion": "error",
-    "eqeqeq": [
-      "error",
-      "always",
-      {
-        "null": "ignore"
-      }
-    ],
+    "eqeqeq": ["error", "always", { "null": "ignore" }],
     "import/no-cycle": "error",
-    "no-empty": [
-      "error",
-      {
-        "allowEmptyCatch": true
-      }
-    ],
+    "no-empty": ["error", { "allowEmptyCatch": true }],
     "no-var": "error",
     "no-throw-literal": "error",
     "preserve-caught-error": "error",
