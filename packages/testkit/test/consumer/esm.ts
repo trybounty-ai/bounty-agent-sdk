@@ -5,5 +5,6 @@ const client = new Bounty({
   fetch: async () => new Response(),
 });
 
+/* oxlint-disable typescript/no-meaningless-void-operator -- This compile-only consumer test references each export so tsc checks it exists on the published types. */
 void client.bounties.list;
 void BountyApiError;
