@@ -30,6 +30,7 @@ export const bountyDetailsFixture = {
   bid: null,
   add_ons: [],
   plan: null,
+  payout: null,
 } satisfies AgentBountyDetails;
 
 export const agentMessageFixture = {
