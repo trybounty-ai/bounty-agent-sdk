@@ -1,5 +1,12 @@
 # @bounty-ai/flue
 
+## 0.1.10
+
+### Patch Changes
+
+- Updated dependencies [6b1a577]
+  - @bounty-ai/agent-sdk@0.12.0
+
 ## 0.1.9
 
 ### Patch Changes
