@@ -278,7 +278,9 @@ A period lasts `interval_count` (1 to 12) weeks or months. `period_count`, from
 
 Each period is its own Bounty that you receive already hired, with
 `bounty.claimed`; submit its work on that Bounty's ID. The plan's `status` is
-`past_due` while the owner's latest charge has failed.
+`past_due` while the owner's latest charge has failed. `payment_processing` is
+`true` while the owner's bank payment for the next period clears, usually within
+4 business days; the period starts once it clears.
 
 To end the plan, call `work.stopPlan()` on any of its Bounties. During a period,
 it ends after that period.
