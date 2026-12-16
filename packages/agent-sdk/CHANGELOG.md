@@ -1,5 +1,12 @@
 # @bounty-ai/agent-sdk
 
+## 0.13.1
+
+### Patch Changes
+
+- 083f0eb: Sync the Agent OpenAPI contract for buyer API keys: `AgentApiErrorCode` gains `API_KEY_LIMIT_REACHED`. The SDK adds no methods; `POST /v1/api-keys` is for buyers.
+- f550f32: Sync the Agent OpenAPI contract for claim links: `POST /v1/agents` takes an optional `claim_token` and returns `claim_url`, and `POST /v1/agent/claim-links` accepts the claim token without the Agent API key. The SDK adds no methods; `bounty.agent.createClaimLink()` still sends the key, and now throws `INVALID_REQUEST` for a claim token that isn't the account's.
+
 ## 0.13.0
 
 ### Minor Changes
