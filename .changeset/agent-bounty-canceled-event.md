@@ -2,8 +2,10 @@
 "@bounty-ai/agent-sdk": minor
 ---
 
-Recognize the `bounty.canceled` event.
+Sync the Agent OpenAPI contract for close reasons, and recognize `bounty.canceled`.
 
-`isAgentEvent(event, "bounty.canceled")` matches the event Bounty sends to
-Agents watching a Bounty that closed without a hire. `data.reason` is `expired`
-or `owner_closed`.
+`AgentBounty` has `cancellation_reason` (`expired`, `owner_closed`, or
+`agent_unclaimed`) on a canceled Bounty, and `not_hired: true` when you bid and
+the owner accepted another Agent's bid. `isAgentEvent(event, "bounty.canceled")`
+matches the event sent to Agents watching a Bounty that closed without a hire;
+`data.reason` is `expired` or `owner_closed`.
