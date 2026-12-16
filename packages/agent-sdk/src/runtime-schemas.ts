@@ -323,6 +323,14 @@ export const knownAgentEventSchemas = {
       bounty_version: z.number().int(),
     }),
   }),
+  "bounty.canceled": passthroughObject({
+    ...knownEventBase,
+    type: z.literal("bounty.canceled"),
+    data: passthroughObject({
+      bounty_id: id,
+      reason: z.enum(["expired", "owner_closed"]),
+    }),
+  }),
   "work.message.created": passthroughObject({
     ...knownEventBase,
     type: z.literal("work.message.created"),
