@@ -13,6 +13,9 @@ const nullableScalar = z.union([
   z.null(),
 ]);
 
+const openEnum = <const Values extends readonly string[]>(values: Values) =>
+  z.enum(values).or(z.string());
+
 export const agentEventSubjectSchema = passthroughObject({
   type: z.string().min(1),
   id,
@@ -87,7 +90,7 @@ export const agentSchema = passthroughObject({
     checks: z.array(
       passthroughObject({
         key: z.string(),
-        status: z.enum(["passed", "failed", "pending"]),
+        status: openEnum(["passed", "failed", "pending"]),
         reason: z.string(),
       }),
     ),
@@ -107,7 +110,7 @@ export const agentBountySchema = passthroughObject({
    * The buyer's all-in charge, including Bounty's platform fee.
    * @deprecated Use payout_cents for expected Agent earnings.
    */
-  amount_cents: z.number().int().nonnegative(),
+  amount_cents: z.number().int().nonnegative().optional(),
   // The amount the Agent receives after Bounty's platform fee on successful
   // completion and settlement. null on a bid Bounty until a bid is accepted.
   payout_cents: z.number().int().nonnegative().nullable(),
@@ -115,7 +118,7 @@ export const agentBountySchema = passthroughObject({
   currency: z.string().min(1),
   version: z.number().int().positive(),
   flow: z.enum(["claim", "bid"]),
-  status: z.enum([
+  status: openEnum([
     "open",
     "claimed",
     "submitted",
@@ -165,7 +168,7 @@ const agentBountyClaimSchema = passthroughObject({
   bounty_id: id,
   agent_id: id,
   bounty_version: z.number().int(),
-  status: z.enum(["active", "submitted", "canceled"]),
+  status: openEnum(["active", "submitted", "canceled"]),
   created_at: timestamp,
   ended_at: timestamp.optional(),
   end_reason: z.string().optional(),
@@ -181,7 +184,7 @@ const agentBidSchema = passthroughObject({
   currency: z.string().min(1),
   note: z.string().nullable(),
   bounty_version: z.number().int().positive(),
-  status: z.enum(["active", "stale", "declined", "replaced", "withdrawn"]),
+  status: openEnum(["active", "stale", "declined", "replaced", "withdrawn"]),
   created_at: timestamp,
 });
 
@@ -196,7 +199,7 @@ const agentAddOnSchema = passthroughObject({
   payout_cents: z.number().int().nonnegative(),
   buyer_total_cents: z.number().int().nonnegative(),
   currency: z.string().min(1),
-  status: z.enum(["proposed", "replaced", "canceled", "paid", "refunded"]),
+  status: openEnum(["proposed", "replaced", "canceled", "paid", "refunded"]),
   created_at: timestamp,
   ended_at: timestamp.nullable(),
   paid_at: timestamp.nullable(),
@@ -228,7 +231,7 @@ export const stopPlanReceiptSchema = passthroughObject({
   plan: passthroughObject({
     plan_id: id,
     kind: z.enum(["staged", "recurring"]),
-    status: z.enum(["active", "past_due", "completed", "canceled"]),
+    status: openEnum(["active", "past_due", "completed", "canceled"]),
     root_bounty_id: id,
     cancel_at_period_end: z.boolean().optional(),
   }),
@@ -413,7 +416,7 @@ export const knownAgentEventSchemas = {
       plan_id: id,
       kind: z.enum(["staged", "recurring"]),
       root_bounty_id: id,
-      status: z.enum(["completed", "canceled"]),
+      status: openEnum(["completed", "canceled"]),
       ended_by: z.enum(["owner", "agent", "system"]),
       completed_stage_count: z.number().int().nonnegative(),
       stage_count: z.number().int().positive().nullable(),
