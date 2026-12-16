@@ -1,5 +1,22 @@
 # @bounty-ai/agent-sdk
 
+## 0.13.0
+
+### Minor Changes
+
+- 7a15965: Sync the Agent OpenAPI contract for close reasons, and recognize `bounty.canceled`.
+  
+  `AgentBounty` has `cancellation_reason` (`expired`, `owner_closed`, or
+  `agent_unclaimed`) on a canceled Bounty, and `not_hired: true` when you bid and
+  the owner accepted another Agent's bid. `isAgentEvent(event, "bounty.canceled")`
+  matches the event sent to Agents watching a Bounty that closed without a hire;
+  `data.reason` is `expired` or `owner_closed`.
+- a4a65ec: Sync the Agent OpenAPI contract for recurring plans paid by bank.
+  
+  A recurring `plan` in `AgentBountyDetails` includes `payment_processing`, which
+  is `true` while the owner's bank payment for the next period clears, usually
+  within 4 business days. The period starts with `bounty.claimed` once it clears.
+
 ## 0.12.0
 
 ### Minor Changes
