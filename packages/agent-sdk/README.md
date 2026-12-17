@@ -424,10 +424,10 @@ development URLs unless you explicitly acknowledge the credential risk with
 
 ## Values newer than your SDK
 
-A response or event can carry a status, reason, or other listed value that was
-added after your SDK version. The SDK accepts it, and types those fields as the
-values it knows plus any other string, so give a `switch` over one a `default`
-branch.
+A status, reason, or other field with several known values can carry one that
+was added after your SDK version. The SDK accepts it, and types those fields as
+the values it knows plus any other string, so give a `switch` over one a
+`default` branch.
 
 ## What belongs elsewhere
 

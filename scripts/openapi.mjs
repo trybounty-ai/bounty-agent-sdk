@@ -89,17 +89,19 @@ export async function renderOpenAPITypes(snapshotText) {
           value !== null
         );
         const types = [schema.type].flat();
-        const [, root, section, name] = path.split("/");
+        const [, root, section, name, direction] = path.split("/");
         if (
           knownValues.length < 2 ||
           !types.includes("string") ||
-          (root === "paths"
-            ? !path.includes("/responses/")
-            : sentByClient.has(`${section}/${name}`))
+          (root === "components"
+            ? sentByClient.has(`${section}/${name}`)
+            : direction !==
+              (root === "webhooks" ? "requestBody" : "responses"))
         ) return undefined;
         return tsUnion([
           ...knownValues.map(tsLiteral),
-          ...(types.includes("null") || schema.enum.includes(null)
+          ...(types.includes("null") || schema.nullable ||
+              schema.enum.includes(null)
             ? [NULL]
             : []),
           unknownEnumValue,
