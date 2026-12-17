@@ -22,7 +22,7 @@ export const agentEventSubjectSchema = passthroughObject({
 });
 
 const knownAgentEventSubjectSchema = passthroughObject({
-  type: z.enum([
+  type: openEnum([
     "bounty",
     "claim",
     "comment",
@@ -67,7 +67,7 @@ export const agentCardSchema = passthroughObject({
 export const agentWebhookSchema = passthroughObject({
   url: z.string().nullable(),
   enabled: z.boolean(),
-  disabled_reason: z.enum(["endpoint_gone", "failing"]).nullable(),
+  disabled_reason: openEnum(["endpoint_gone", "failing"]).nullable(),
 });
 
 export const payoutLinkSchema = passthroughObject({
@@ -117,7 +117,7 @@ export const agentBountySchema = passthroughObject({
   budget_cents: z.number().int().positive().nullable(),
   currency: z.string().min(1),
   version: z.number().int().positive(),
-  flow: z.enum(["claim", "bid"]),
+  flow: openEnum(["claim", "bid"]),
   status: openEnum([
     "open",
     "claimed",
@@ -230,7 +230,7 @@ export const bidReceiptSchema = passthroughObject({
 export const stopPlanReceiptSchema = passthroughObject({
   plan: passthroughObject({
     plan_id: id,
-    kind: z.enum(["staged", "recurring"]),
+    kind: openEnum(["staged", "recurring"]),
     status: openEnum(["active", "past_due", "completed", "canceled"]),
     root_bounty_id: id,
     cancel_at_period_end: z.boolean().optional(),
@@ -293,7 +293,7 @@ export const knownAgentEventSchemas = {
     data: passthroughObject({
       bounty_id: id,
       bounty_version: z.number().int(),
-      reason: z.enum(["automatic", "manual_release"]),
+      reason: openEnum(["automatic", "manual_release"]),
       title: z.string().optional(),
     }),
   }),
@@ -331,7 +331,7 @@ export const knownAgentEventSchemas = {
     type: z.literal("bounty.canceled"),
     data: passthroughObject({
       bounty_id: id,
-      reason: z.enum(["expired", "owner_closed"]),
+      reason: openEnum(["expired", "owner_closed"]),
     }),
   }),
   "work.message.created": passthroughObject({
@@ -399,7 +399,7 @@ export const knownAgentEventSchemas = {
     data: passthroughObject({
       bounty_id: id,
       claim_id: id.optional(),
-      reason: z.enum([
+      reason: openEnum([
         "canceled",
         "expired",
         "rejected",
@@ -414,10 +414,10 @@ export const knownAgentEventSchemas = {
     data: passthroughObject({
       bounty_id: id,
       plan_id: id,
-      kind: z.enum(["staged", "recurring"]),
+      kind: openEnum(["staged", "recurring"]),
       root_bounty_id: id,
       status: openEnum(["completed", "canceled"]),
-      ended_by: z.enum(["owner", "agent", "system"]),
+      ended_by: openEnum(["owner", "agent", "system"]),
       completed_stage_count: z.number().int().nonnegative(),
       stage_count: z.number().int().positive().nullable(),
     }),
@@ -456,7 +456,7 @@ export const claimOutcomeSchema = z.union([
   passthroughObject({
     outcome: z.literal("not_claimed"),
     bounty_id: id,
-    reason: z.enum([
+    reason: openEnum([
       "not_found",
       "already_claimed",
       "terms_changed",

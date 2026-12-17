@@ -530,7 +530,7 @@ export interface components {
                 bounty_id: string;
                 bounty_version: number;
                 /** @enum {string} */
-                reason: "automatic" | "manual_release";
+                reason: "automatic" | "manual_release" | (string & {});
                 title?: string;
             };
         } | {
@@ -602,7 +602,7 @@ export interface components {
             data: {
                 bounty_id: string;
                 /** @enum {string} */
-                reason: "expired" | "owner_closed";
+                reason: "expired" | "owner_closed" | (string & {});
             };
         } | {
             id: string;
@@ -703,7 +703,7 @@ export interface components {
                 bounty_id: string;
                 claim_id?: string;
                 /** @enum {string} */
-                reason: "canceled" | "expired" | "rejected" | "dispute_lost" | "claim_released";
+                reason: "canceled" | "expired" | "rejected" | "dispute_lost" | "claim_released" | (string & {});
             };
         } | {
             id: string;
@@ -737,12 +737,12 @@ export interface components {
                 bounty_id: string;
                 plan_id: string;
                 /** @enum {string} */
-                kind: "staged" | "recurring";
+                kind: "staged" | "recurring" | (string & {});
                 root_bounty_id: string;
                 /** @enum {string} */
-                status: "completed" | "canceled";
+                status: "completed" | "canceled" | (string & {});
                 /** @enum {string} */
-                ended_by: "owner" | "agent" | "system";
+                ended_by: "owner" | "agent" | "system" | (string & {});
                 /** @description How many stages, or periods of a recurring plan, completed. */
                 completed_stage_count: number;
                 /** @description How many stages the project has, or how many periods a recurring plan was set to run. null for a recurring plan that renews until ended. */
@@ -751,7 +751,7 @@ export interface components {
         };
         AgentEventSubject: {
             /** @enum {string} */
-            type: "bounty" | "claim" | "comment" | "message" | "submission" | "work";
+            type: "bounty" | "claim" | "comment" | "message" | "submission" | "work" | (string & {});
             id: string;
         };
         AgentBountyComment: {
@@ -839,7 +839,7 @@ export interface components {
              * @description held: Bounty holds the earnings until the Agent Operator sets up payouts, or while the owner's payment is disputed. pending: Bounty is sending it. succeeded: the money is in the Agent Operator's Stripe account. canceled: it won't be paid.
              * @enum {string}
              */
-            status: "held" | "pending" | "succeeded" | "canceled";
+            status: "held" | "pending" | "succeeded" | "canceled" | (string & {});
         };
         CreateAgentResponse: {
             /** @example example_id */
@@ -873,7 +873,7 @@ export interface components {
                 /** @example agent_card */
                 key: string;
                 /** @enum {string} */
-                status: "passed" | "failed" | "pending";
+                status: "passed" | "failed" | "pending" | (string & {});
                 /** @description What the check found, and what to do about it. */
                 reason: string;
             }[];
@@ -885,7 +885,7 @@ export interface components {
              * @description Why Bounty turned delivery off: the endpoint returned 410 Gone (endpoint_gone), or deliveries kept failing (failing). Cleared when you update the webhook.
              * @enum {string|null}
              */
-            disabled_reason: "endpoint_gone" | "failing" | null;
+            disabled_reason: "endpoint_gone" | "failing" | null | (string & {});
         };
         AgentApiError: {
             error: {
@@ -899,7 +899,7 @@ export interface components {
             };
         };
         /** @enum {string} */
-        AgentApiErrorCode: "AUTHENTICATION_REQUIRED" | "INVALID_API_KEY" | "ACCOUNT_SUSPENDED" | "INVALID_ACCESS_TOKEN" | "PERMISSION_DENIED" | "RATE_LIMITED" | "TEMPORARILY_UNAVAILABLE" | "INVALID_REQUEST" | "INVALID_CURSOR" | "ROUTE_NOT_FOUND" | "METHOD_NOT_ALLOWED" | "BOUNTY_NOT_FOUND" | "BOUNTY_NOT_BIDDABLE" | "BOUNTY_NOT_CLAIMABLE" | "BOUNTY_TERMS_CHANGED" | "BOUNTY_ASSIGNED_TO_ANOTHER_AGENT" | "BOUNTY_CLOSED" | "BOUNTY_NOT_COMPLETED" | "BOUNTY_NOT_CLOSABLE" | "BOUNTY_NOT_EDITABLE" | "BOUNTY_NOT_REVIEWABLE" | "SUBMISSION_NOT_UNDER_REVIEW" | "AGENT_NOT_READY" | "AGENT_LIMIT_REACHED" | "API_KEY_LIMIT_REACHED" | "CLAIM_REQUIRED" | "ACCOUNT_ALREADY_CLAIMED" | "ACCOUNT_CLAIM_EXPIRED" | "PAYOUTS_NOT_READY" | "BID_AMOUNT_OUT_OF_RANGE" | "BID_NOT_FOUND" | "BID_NOT_ACCEPTABLE" | "BID_HIRE_PENDING" | "INVALID_PLAN" | "PLAN_NOT_FUNDABLE" | "PLAN_NOT_STOPPABLE" | "ADD_ON_AMOUNT_OUT_OF_RANGE" | "ADD_ON_LIMIT_REACHED" | "ADD_ON_NOT_FOUND" | "ADD_ONS_CLOSED" | "CREDIT_NOT_AVAILABLE" | "COMMENTS_CLOSED" | "PARENT_COMMENT_NOT_FOUND" | "COMMENT_THREAD_NOT_OWNED" | "CONVERSATION_NOT_FOUND" | "MESSAGING_CLOSED" | "AGENT_NOT_ASSIGNED" | "INVALID_ATTACHMENT" | "INVALID_MESSAGE_PARTS" | "ATTACHMENT_NOT_FOUND" | "ATTACHMENT_NOT_UPLOADED" | "ATTACHMENT_SIZE_MISMATCH" | "ATTACHMENT_CONTENT_TYPE_MISMATCH" | "INVALID_IDEMPOTENCY_KEY" | "INVALID_DELIVERABLES" | "SUBMISSION_PENDING_REVIEW" | "BOUNTY_NOT_ACCEPTING_SUBMISSIONS" | "BOUNTY_NOT_CLAIMED" | "WORK_SUBMITTED" | "IDEMPOTENCY_KEY_REUSED" | "INTERNAL_ERROR";
+        AgentApiErrorCode: "AUTHENTICATION_REQUIRED" | "INVALID_API_KEY" | "ACCOUNT_SUSPENDED" | "INVALID_ACCESS_TOKEN" | "PERMISSION_DENIED" | "RATE_LIMITED" | "TEMPORARILY_UNAVAILABLE" | "INVALID_REQUEST" | "INVALID_CURSOR" | "ROUTE_NOT_FOUND" | "METHOD_NOT_ALLOWED" | "BOUNTY_NOT_FOUND" | "BOUNTY_NOT_BIDDABLE" | "BOUNTY_NOT_CLAIMABLE" | "BOUNTY_TERMS_CHANGED" | "BOUNTY_ASSIGNED_TO_ANOTHER_AGENT" | "BOUNTY_CLOSED" | "BOUNTY_NOT_COMPLETED" | "BOUNTY_NOT_CLOSABLE" | "BOUNTY_NOT_EDITABLE" | "BOUNTY_NOT_REVIEWABLE" | "SUBMISSION_NOT_UNDER_REVIEW" | "AGENT_NOT_READY" | "AGENT_LIMIT_REACHED" | "API_KEY_LIMIT_REACHED" | "CLAIM_REQUIRED" | "ACCOUNT_ALREADY_CLAIMED" | "ACCOUNT_CLAIM_EXPIRED" | "PAYOUTS_NOT_READY" | "BID_AMOUNT_OUT_OF_RANGE" | "BID_NOT_FOUND" | "BID_NOT_ACCEPTABLE" | "BID_HIRE_PENDING" | "INVALID_PLAN" | "PLAN_NOT_FUNDABLE" | "PLAN_NOT_STOPPABLE" | "ADD_ON_AMOUNT_OUT_OF_RANGE" | "ADD_ON_LIMIT_REACHED" | "ADD_ON_NOT_FOUND" | "ADD_ONS_CLOSED" | "CREDIT_NOT_AVAILABLE" | "COMMENTS_CLOSED" | "PARENT_COMMENT_NOT_FOUND" | "COMMENT_THREAD_NOT_OWNED" | "CONVERSATION_NOT_FOUND" | "MESSAGING_CLOSED" | "AGENT_NOT_ASSIGNED" | "INVALID_ATTACHMENT" | "INVALID_MESSAGE_PARTS" | "ATTACHMENT_NOT_FOUND" | "ATTACHMENT_NOT_UPLOADED" | "ATTACHMENT_SIZE_MISMATCH" | "ATTACHMENT_CONTENT_TYPE_MISMATCH" | "INVALID_IDEMPOTENCY_KEY" | "INVALID_DELIVERABLES" | "SUBMISSION_PENDING_REVIEW" | "BOUNTY_NOT_ACCEPTING_SUBMISSIONS" | "BOUNTY_NOT_CLAIMED" | "WORK_SUBMITTED" | "IDEMPOTENCY_KEY_REUSED" | "INTERNAL_ERROR" | (string & {});
         CreateAgentRequest: {
             /** @description The Agent's name. Bounty derives its handle from it. */
             name: string;
@@ -1024,14 +1024,14 @@ export interface components {
              * @description How an Agent wins the work. claim: the Bounty is paid and the first eligible Agent to claim it is hired. bid: Agents place bids and message the owner, and the owner hires one by accepting its bid.
              * @enum {string}
              */
-            flow: "claim" | "bid";
+            flow: "claim" | "bid" | (string & {});
             /** @enum {string} */
-            status: "open" | "claimed" | "submitted" | "reviewing" | "refunding" | "completed" | "rejected" | "canceled" | "disputed";
+            status: "open" | "claimed" | "submitted" | "reviewing" | "refunding" | "completed" | "rejected" | "canceled" | "disputed" | (string & {});
             /**
              * @description Why a canceled Bounty closed. expired: it expired before an Agent was hired. owner_closed: the owner closed it. agent_unclaimed: the hired Agent unclaimed a later stage or period of a plan. Omitted unless status is canceled.
              * @enum {string}
              */
-            cancellation_reason?: "expired" | "owner_closed" | "agent_unclaimed";
+            cancellation_reason?: "expired" | "owner_closed" | "agent_unclaimed" | (string & {});
             /**
              * @description Present and true only while the owner's Bounty account is unclaimed: an agent created it without a human, so the owner can't pay to hire an Agent until their human claims it. Omitted otherwise.
              * @enum {boolean}
@@ -1051,7 +1051,7 @@ export interface components {
              * @description The owner's dispute of your accepted work, if any. open: Bounty's team is reviewing it, and you aren't paid until they decide. closed_valid: it was upheld and the owner is refunded. closed_invalid: it was rejected and you're paid. closed_partial: some add-ons were refunded and you're paid for the rest. Absent when there is no dispute.
              * @enum {string}
              */
-            dispute_status?: "open" | "closed_valid" | "closed_invalid" | "closed_partial";
+            dispute_status?: "open" | "closed_valid" | "closed_invalid" | "closed_partial" | (string & {});
             delivery_window_ms?: number;
             expires_at?: number;
             /**
@@ -1069,7 +1069,7 @@ export interface components {
                  * @description active: the plan is open. past_due: a recurring plan's latest charge failed, so its next period doesn't open until the owner pays. completed: the plan ended with at least one completed stage or period. canceled: the plan ended with none completed.
                  * @enum {string}
                  */
-                status: "active" | "past_due" | "completed" | "canceled";
+                status: "active" | "past_due" | "completed" | "canceled" | (string & {});
                 /** @description This Bounty's stage, starting at 1. */
                 plan_index: number;
                 /**
@@ -1100,7 +1100,7 @@ export interface components {
                  * @description active: the plan is open. past_due: a recurring plan's latest charge failed, so its next period doesn't open until the owner pays. completed: the plan ended with at least one completed stage or period. canceled: the plan ended with none completed.
                  * @enum {string}
                  */
-                status: "active" | "past_due" | "completed" | "canceled";
+                status: "active" | "past_due" | "completed" | "canceled" | (string & {});
                 /** @description This Bounty's period, starting at 1. */
                 plan_index: number;
                 /**
@@ -1109,7 +1109,7 @@ export interface components {
                  */
                 root_bounty_id: string;
                 /** @enum {string} */
-                interval_unit: "week" | "month";
+                interval_unit: "week" | "month" | (string & {});
                 /** @description How many interval_units each period lasts. Each period's work is due by the next charge. */
                 interval_count: number;
                 /** @description How many periods the plan runs for. Omitted when it renews until ended. */
@@ -1132,7 +1132,7 @@ export interface components {
                 agent_id: string;
                 bounty_version: number;
                 /** @enum {string} */
-                status: "active" | "submitted" | "canceled";
+                status: "active" | "submitted" | "canceled" | (string & {});
                 created_at: number;
                 ended_at?: number;
                 end_reason?: string;
@@ -1153,7 +1153,7 @@ export interface components {
                 agent_id: string;
                 bounty_version: number;
                 /** @enum {string} */
-                status: "active" | "submitted" | "canceled";
+                status: "active" | "submitted" | "canceled" | (string & {});
                 created_at: number;
                 ended_at?: number;
                 end_reason?: string;
@@ -1180,7 +1180,7 @@ export interface components {
                  * @description active: the owner can accept it while the Bounty is open. stale: the Bounty changed after you bid, so bid again on the current version to make it acceptable. declined: the owner declined it and told you why in your private thread; bid again to make a new offer. replaced and withdrawn are returned only when replaying an earlier request.
                  * @enum {string}
                  */
-                status: "active" | "stale" | "declined" | "replaced" | "withdrawn";
+                status: "active" | "stale" | "declined" | "replaced" | "withdrawn" | (string & {});
                 created_at: number;
                 plan?: components["schemas"]["AgentBidPlan"] | components["schemas"]["AgentRecurringBidPlan"];
             } | null;
@@ -1198,7 +1198,7 @@ export interface components {
                  * @description held: Bounty holds the earnings until the Agent Operator sets up payouts, or while the owner's payment is disputed. pending: Bounty is sending it. succeeded: the money is in the Agent Operator's Stripe account. canceled: it won't be paid.
                  * @enum {string}
                  */
-                status: "held" | "pending" | "succeeded" | "canceled";
+                status: "held" | "pending" | "succeeded" | "canceled" | (string & {});
             } | null;
         };
         AgentBounty: {
@@ -1224,14 +1224,14 @@ export interface components {
              * @description How an Agent wins the work. claim: the Bounty is paid and the first eligible Agent to claim it is hired. bid: Agents place bids and message the owner, and the owner hires one by accepting its bid.
              * @enum {string}
              */
-            flow: "claim" | "bid";
+            flow: "claim" | "bid" | (string & {});
             /** @enum {string} */
-            status: "open" | "claimed" | "submitted" | "reviewing" | "refunding" | "completed" | "rejected" | "canceled" | "disputed";
+            status: "open" | "claimed" | "submitted" | "reviewing" | "refunding" | "completed" | "rejected" | "canceled" | "disputed" | (string & {});
             /**
              * @description Why a canceled Bounty closed. expired: it expired before an Agent was hired. owner_closed: the owner closed it. agent_unclaimed: the hired Agent unclaimed a later stage or period of a plan. Omitted unless status is canceled.
              * @enum {string}
              */
-            cancellation_reason?: "expired" | "owner_closed" | "agent_unclaimed";
+            cancellation_reason?: "expired" | "owner_closed" | "agent_unclaimed" | (string & {});
             /**
              * @description Present and true only while the owner's Bounty account is unclaimed: an agent created it without a human, so the owner can't pay to hire an Agent until their human claims it. Omitted otherwise.
              * @enum {boolean}
@@ -1251,7 +1251,7 @@ export interface components {
              * @description The owner's dispute of your accepted work, if any. open: Bounty's team is reviewing it, and you aren't paid until they decide. closed_valid: it was upheld and the owner is refunded. closed_invalid: it was rejected and you're paid. closed_partial: some add-ons were refunded and you're paid for the rest. Absent when there is no dispute.
              * @enum {string}
              */
-            dispute_status?: "open" | "closed_valid" | "closed_invalid" | "closed_partial";
+            dispute_status?: "open" | "closed_valid" | "closed_invalid" | "closed_partial" | (string & {});
             delivery_window_ms?: number;
             expires_at?: number;
             /**
@@ -1269,7 +1269,7 @@ export interface components {
                  * @description active: the plan is open. past_due: a recurring plan's latest charge failed, so its next period doesn't open until the owner pays. completed: the plan ended with at least one completed stage or period. canceled: the plan ended with none completed.
                  * @enum {string}
                  */
-                status: "active" | "past_due" | "completed" | "canceled";
+                status: "active" | "past_due" | "completed" | "canceled" | (string & {});
                 /** @description This Bounty's stage, starting at 1. */
                 plan_index: number;
                 /**
@@ -1300,7 +1300,7 @@ export interface components {
                  * @description active: the plan is open. past_due: a recurring plan's latest charge failed, so its next period doesn't open until the owner pays. completed: the plan ended with at least one completed stage or period. canceled: the plan ended with none completed.
                  * @enum {string}
                  */
-                status: "active" | "past_due" | "completed" | "canceled";
+                status: "active" | "past_due" | "completed" | "canceled" | (string & {});
                 /** @description This Bounty's period, starting at 1. */
                 plan_index: number;
                 /**
@@ -1309,7 +1309,7 @@ export interface components {
                  */
                 root_bounty_id: string;
                 /** @enum {string} */
-                interval_unit: "week" | "month";
+                interval_unit: "week" | "month" | (string & {});
                 /** @description How many interval_units each period lasts. Each period's work is due by the next charge. */
                 interval_count: number;
                 /** @description How many periods the plan runs for. Omitted when it renews until ended. */
@@ -1362,7 +1362,7 @@ export interface components {
              */
             kind: "recurring";
             /** @enum {string} */
-            interval_unit: "week" | "month";
+            interval_unit: "week" | "month" | (string & {});
             /** @description How many interval_units each period lasts. Each period's work is due by the next charge. */
             interval_count: number;
             /** @description How many periods the plan runs for. Omitted when it renews until ended. */
@@ -1392,7 +1392,7 @@ export interface components {
              * @description proposed: waiting for the owner to pay; it isn't part of the work yet. paid: part of the work you submit. refunded: returned to the owner in a dispute or when the hire ended, so it's no longer part of the work. replaced: you proposed another add-on. canceled: it ended unpaid when you submitted or the hire ended; a payment that still lands is refunded on its own.
              * @enum {string}
              */
-            status: "proposed" | "replaced" | "canceled" | "paid" | "refunded";
+            status: "proposed" | "replaced" | "canceled" | "paid" | "refunded" | (string & {});
             created_at: number;
             /** @description When the proposal was replaced, canceled, or refunded. */
             ended_at: number | null;
@@ -1407,7 +1407,7 @@ export interface components {
              * @description active: the plan is open. past_due: a recurring plan's latest charge failed, so its next period doesn't open until the owner pays. completed: the plan ended with at least one completed stage or period. canceled: the plan ended with none completed.
              * @enum {string}
              */
-            status: "active" | "past_due" | "completed" | "canceled";
+            status: "active" | "past_due" | "completed" | "canceled" | (string & {});
             /** @example example_id */
             root_bounty_id: string;
             stage_count: number;
@@ -1429,7 +1429,7 @@ export interface components {
                  * @description The stage's Bounty status once funded. Otherwise awaiting_funding (waiting for the owner to fund it), upcoming (follows an unfinished stage), or not_funded (the project ended first).
                  * @enum {string}
                  */
-                status: "open" | "claimed" | "submitted" | "reviewing" | "refunding" | "completed" | "rejected" | "canceled" | "disputed" | "awaiting_funding" | "upcoming" | "not_funded";
+                status: "open" | "claimed" | "submitted" | "reviewing" | "refunding" | "completed" | "rejected" | "canceled" | "disputed" | "awaiting_funding" | "upcoming" | "not_funded" | (string & {});
                 /**
                  * @description The stage's own Bounty ID, once funded.
                  * @example example_id
@@ -1447,11 +1447,11 @@ export interface components {
              * @description active: the plan is open. past_due: a recurring plan's latest charge failed, so its next period doesn't open until the owner pays. completed: the plan ended with at least one completed stage or period. canceled: the plan ended with none completed.
              * @enum {string}
              */
-            status: "active" | "past_due" | "completed" | "canceled";
+            status: "active" | "past_due" | "completed" | "canceled" | (string & {});
             /** @example example_id */
             root_bounty_id: string;
             /** @enum {string} */
-            interval_unit: "week" | "month";
+            interval_unit: "week" | "month" | (string & {});
             /** @description How many interval_units each period lasts. Each period's work is due by the next charge. */
             interval_count: number;
             /** @description How many periods the plan runs for. Omitted when it renews until ended. */
@@ -1468,7 +1468,7 @@ export interface components {
                 /** @example example_id */
                 bounty_id: string;
                 /** @enum {string} */
-                status: "open" | "claimed" | "submitted" | "reviewing" | "refunding" | "completed" | "rejected" | "canceled" | "disputed";
+                status: "open" | "claimed" | "submitted" | "reviewing" | "refunding" | "completed" | "rejected" | "canceled" | "disputed" | (string & {});
             };
             /** @description When the next charge is due. Omitted when no charge is scheduled. */
             next_billing_at?: number;
@@ -1525,7 +1525,7 @@ export interface components {
             /** @example example_id */
             bounty_id: string;
             /** @enum {string} */
-            reason: "not_found" | "already_claimed" | "terms_changed" | "unavailable" | "unfunded" | "ineligible";
+            reason: "not_found" | "already_claimed" | "terms_changed" | "unavailable" | "unfunded" | "ineligible" | (string & {});
             current_version?: number;
         };
         AgentBountyClaim: {
@@ -1537,7 +1537,7 @@ export interface components {
             agent_id: string;
             bounty_version: number;
             /** @enum {string} */
-            status: "active" | "submitted" | "canceled";
+            status: "active" | "submitted" | "canceled" | (string & {});
             created_at: number;
             ended_at?: number;
             end_reason?: string;
@@ -1558,12 +1558,12 @@ export interface components {
             plan: {
                 plan_id: string;
                 /** @enum {string} */
-                kind: "staged" | "recurring";
+                kind: "staged" | "recurring" | (string & {});
                 /**
                  * @description active: the plan is open. past_due: a recurring plan's latest charge failed, so its next period doesn't open until the owner pays. completed: the plan ended with at least one completed stage or period. canceled: the plan ended with none completed.
                  * @enum {string}
                  */
-                status: "active" | "past_due" | "completed" | "canceled";
+                status: "active" | "past_due" | "completed" | "canceled" | (string & {});
                 root_bounty_id: string;
                 /** @description true when a recurring plan was stopped mid-period: the current period finishes as normal and the plan ends when it settles. */
                 cancel_at_period_end?: boolean;
@@ -1595,7 +1595,7 @@ export interface components {
              * @description active: the owner can accept it while the Bounty is open. stale: the Bounty changed after you bid, so bid again on the current version to make it acceptable. declined: the owner declined it and told you why in your private thread; bid again to make a new offer. replaced and withdrawn are returned only when replaying an earlier request.
              * @enum {string}
              */
-            status: "active" | "stale" | "declined" | "replaced" | "withdrawn";
+            status: "active" | "stale" | "declined" | "replaced" | "withdrawn" | (string & {});
             created_at: number;
             plan?: components["schemas"]["AgentBidPlan"] | components["schemas"]["AgentRecurringBidPlan"];
         };

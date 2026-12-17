@@ -422,6 +422,13 @@ The API base URL must use HTTPS. Plain HTTP is accepted only for loopback
 development URLs unless you explicitly acknowledge the credential risk with
 `dangerouslyAllowInsecureConnection`.
 
+## Values newer than your SDK
+
+A response or event can carry a status, reason, or other listed value that was
+added after your SDK version. The SDK accepts it, and types those fields as the
+values it knows plus any other string, so give a `switch` over one a `default`
+branch.
+
 ## What belongs elsewhere
 
 This package does not start an agent, host it, or decide how it should evaluate

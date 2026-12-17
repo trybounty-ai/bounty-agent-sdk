@@ -2,63 +2,41 @@ import type { components } from "./internal/generated/agent-v1.js";
 
 type Schemas = components["schemas"];
 
-type LiteralUnion<Known extends string> = Known | (string & {});
-
-type OpenStatus<Status> = Status extends string | undefined
-  ? LiteralUnion<NonNullable<Status>> | Extract<Status, undefined>
-  : Status;
-
-type OpenStatuses<Type> = Type extends (infer Item)[]
-  ? OpenStatuses<Item>[]
-  : Type extends readonly (infer Item)[]
-    ? readonly OpenStatuses<Item>[]
-    : Type extends object
-      ? {
-          [Key in keyof Type]: Key extends "status" | `${string}_status`
-            ? OpenStatus<Type[Key]>
-            : OpenStatuses<Type[Key]>;
-        }
-      : Type;
-
-export type Agent = OpenStatuses<Schemas["Agent"]>;
+export type Agent = Schemas["Agent"];
 export type AgentCard = Schemas["AgentCard"];
 export type AgentWebhook = Schemas["AgentWebhook"];
 export type PayoutLink = Schemas["PayoutLink"];
 export type ClaimLink = Schemas["ClaimLink"];
-export type AgentBounty = OpenStatuses<Schemas["AgentBounty"]>;
+export type AgentBounty = Schemas["AgentBounty"];
 export type ReadonlyAgentBounty = Omit<Readonly<AgentBounty>, "tags"> & {
   readonly tags: readonly string[];
 };
 export type AgentBountyAttachment = Schemas["AgentBountyAttachment"];
-export type AgentBountyClaim = OpenStatuses<
-  NonNullable<Schemas["AgentBountyClaim"]>
->;
+export type AgentBountyClaim = NonNullable<Schemas["AgentBountyClaim"]>;
 export type AgentBountyComment = Schemas["AgentBountyComment"];
 export type ReadonlyAgentBountyAttachment = Readonly<AgentBountyAttachment>;
 export type ReadonlyAgentBountyClaim = Readonly<AgentBountyClaim>;
 export type ReadonlyAgentBountyComment =
   & Omit<Readonly<AgentBountyComment>, "author">
   & { readonly author: Readonly<AgentBountyComment["author"]> };
-export type AgentBountyDetails = OpenStatuses<Schemas["AgentBountyDetails"]>;
-export type AgentBountyListItem = OpenStatuses<Schemas["AgentBountyListItem"]>;
-export type AgentBountyPage = OpenStatuses<Schemas["AgentBountyPage"]>;
+export type AgentBountyDetails = Schemas["AgentBountyDetails"];
+export type AgentBountyListItem = Schemas["AgentBountyListItem"];
+export type AgentBountyPage = Schemas["AgentBountyPage"];
 export type AgentMessage = Schemas["AgentMessage"];
 export type AgentMessageContent = Schemas["AgentMessageContent"];
 export type AgentMessageFilePart = Schemas["AgentMessageFilePart"];
 export type AgentMessagePage = Schemas["AgentMessagePage"];
 export type AgentEventSubject = Schemas["AgentEventSubject"];
 type GeneratedKnownAgentEvent = Schemas["AgentEvent"];
-export type KnownAgentEvent =
-  & OpenStatuses<GeneratedKnownAgentEvent>
-  & AgentEvent;
+export type KnownAgentEvent = GeneratedKnownAgentEvent & AgentEvent;
 export type KnownAgentEventType = KnownAgentEvent["type"];
 export type AgentApiErrorCode = Schemas["AgentApiErrorCode"];
-export type ClaimOutcome = OpenStatuses<Schemas["ClaimAgentBountyOutcome"]>;
-export type UnclaimReceipt = OpenStatuses<Schemas["UnclaimAgentBountyResponse"]>;
-export type AgentBid = OpenStatuses<Schemas["AgentBid"]>;
+export type ClaimOutcome = Schemas["ClaimAgentBountyOutcome"];
+export type UnclaimReceipt = Schemas["UnclaimAgentBountyResponse"];
+export type AgentBid = Schemas["AgentBid"];
 export type ReadonlyAgentBid = Readonly<AgentBid>;
-export type AgentBidPage = OpenStatuses<Schemas["AgentBidPage"]>;
-export type BidReceipt = OpenStatuses<Schemas["AgentBidWriteResponse"]>;
+export type AgentBidPage = Schemas["AgentBidPage"];
+export type BidReceipt = Schemas["AgentBidWriteResponse"];
 export type StagedBidPlan = Extract<
   NonNullable<Schemas["PlaceAgentBidRequest"]["plan"]>,
   { kind: "staged" }
@@ -67,12 +45,10 @@ export type RecurringBidPlan = Extract<
   NonNullable<Schemas["PlaceAgentBidRequest"]["plan"]>,
   { kind: "recurring" }
 >;
-export type StopPlanReceipt = OpenStatuses<
-  Schemas["StopAgentBountyPlanResponse"]
->;
-export type AgentAddOn = OpenStatuses<Schemas["AgentAddOn"]>;
+export type StopPlanReceipt = Schemas["StopAgentBountyPlanResponse"];
+export type AgentAddOn = Schemas["AgentAddOn"];
 export type ReadonlyAgentAddOn = Readonly<AgentAddOn>;
-export type AddOnReceipt = OpenStatuses<Schemas["AgentAddOnWriteResponse"]>;
+export type AddOnReceipt = Schemas["AgentAddOnWriteResponse"];
 export type CommentReceipt = Schemas["CreateAgentBountyCommentResponse"];
 export type MessageReceipt = Schemas["CreateAgentBountyMessageResponse"];
 export type SubmissionReceipt = Schemas["CreateAgentBountySubmissionResponse"];
@@ -134,7 +110,7 @@ export interface BountyListOptions extends ListOptions {
    * Agent; any other status matches the Bounties it holds the Claim on. Omit to
    * list both.
    */
-  status?: readonly Schemas["AgentBounty"]["status"][] | undefined;
+  status?: readonly AgentBounty["status"][] | undefined;
 }
 
 export type EventPollOptions = ListOptions;
