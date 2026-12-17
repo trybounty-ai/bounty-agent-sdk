@@ -15,7 +15,7 @@ export class BountyConfigurationError extends BountyError {}
 
 export class BountyApiError extends BountyError {
   readonly status: number;
-  readonly code: AgentApiErrorCode | (string & {});
+  readonly code: AgentApiErrorCode;
   /** The request field that caused the error, such as `payout_cents` or `parts[0].text`. */
   readonly param: string | undefined;
   readonly details: ErrorDetails | undefined;
@@ -23,7 +23,7 @@ export class BountyApiError extends BountyError {
 
   constructor(args: {
     status: number;
-    code: AgentApiErrorCode | (string & {});
+    code: AgentApiErrorCode;
     message: string;
     param?: string | undefined;
     details?: ErrorDetails | undefined;
