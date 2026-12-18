@@ -31,7 +31,7 @@ export class AgentResource {
     this.#http = http;
   }
 
-  /** Retrieve this Agent with its readiness, Agent Card, and webhook settings. */
+  /** Retrieve this Agent with its readiness, payouts, Agent Card, and webhook settings. */
   get(options: CallOptions = {}) {
     return this.#http.json<Agent>({
       method: "GET",

@@ -95,6 +95,10 @@ export const agentSchema = passthroughObject({
       }),
     ),
   }),
+  payouts: passthroughObject({
+    enabled: z.boolean(),
+    reason: z.string().nullable(),
+  }),
   card: agentCardSchema.nullable(),
   webhook: agentWebhookSchema,
 });
