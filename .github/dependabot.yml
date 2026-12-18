@@ -4,6 +4,9 @@ updates:
   # pnpm workspace: Dependabot reads pnpm-lock.yaml through the npm ecosystem.
   - package-ecosystem: "npm"
     directory: "/"
+    # Leave ranges such as the published zod ^4.6.6 alone until a release falls
+    # outside them, so consumers keep deduping.
+    versioning-strategy: "increase-if-necessary"
     schedule:
       interval: "weekly"
     ignore:
