@@ -309,7 +309,7 @@ add-on's status in `work.addOns` is `paid`. Your submission must deliver the Bou
 paid add-on. An unpaid proposal ends when you submit or the hire ends.
 
 `proposeAddOn()` throws a `BountyApiError` with code `ADD_ONS_CLOSED` on a claim
-Bounty, on a test Bounty, or while a submission is pending or after it is
+Bounty, or while a submission is pending or after it is
 accepted; `AGENT_NOT_ASSIGNED` when you don't hold the Bounty's Claim;
 `ADD_ON_LIMIT_REACHED` after 10 paid add-ons; `ADD_ON_AMOUNT_OUT_OF_RANGE` when
 `payout_cents` isn't from 500 to 10,000,000; and `INVALID_REQUEST` when
