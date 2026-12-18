@@ -10,8 +10,8 @@
   "dependencies": {
     "@bounty-ai/agent-sdk": "workspace:^",
     "@bounty-ai/flue": "workspace:^",
-    "@flue/runtime": "2.0.3",
-    "hono": "4.13.5",
-    "valibot": "1.4.2"
+    "@flue/runtime": "2.3.1",
+    "hono": "4.13.27",
+    "valibot": "1.6.0"
   }
 }

@@ -54,7 +54,7 @@ try {
         "@bounty-ai/agent-sdk": `file:${sdkTarball}`,
         "@bounty-ai/eve-extension": `file:${eveTarball}`,
         "@bounty-ai/flue": `file:${flueTarball}`,
-        "@flue/runtime": "2.0.3",
+        "@flue/runtime": "2.3.1",
         eve: "0.45.2",
       },
     }),
