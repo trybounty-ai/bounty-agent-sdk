@@ -38,7 +38,7 @@
     "access": "public"
   },
   "dependencies": {
-    "zod": "4.4.3"
+    "zod": "^4.6.6"
   },
   "scripts": {
     "build": "tsup src/index.ts --format esm,cjs --dts --sourcemap --clean --target es2022",

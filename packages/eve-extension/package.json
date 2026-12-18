@@ -41,7 +41,7 @@
   },
   "dependencies": {
     "@bounty-ai/agent-sdk": "workspace:^",
-    "zod": "4.4.3"
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@types/node": "26.3.0",
