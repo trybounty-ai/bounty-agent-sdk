@@ -1064,7 +1064,7 @@ describe("Bounty Agent SDK", () => {
     const headers = new Headers(request.headers);
     headers.set(
       "webhook-signature",
-      `v1,AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE= v1a,unknown ${request.headers.get("webhook-signature")}`,
+      `v1,AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE= v1,AA= v1a,unknown ${request.headers.get("webhook-signature")}`,
     );
     const event = await createClient(new AgentApiMock(), {
       webhookSecret: webhookFixture.secret,

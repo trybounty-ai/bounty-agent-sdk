@@ -124,16 +124,15 @@ export class WebhooksResource {
       rawBody.set(chunk, bodyOffset);
       bodyOffset += chunk.byteLength;
     }
-    const signatures: Uint8Array[] = [];
-    for (const entry of encodedSignatures) {
+    const signatures = encodedSignatures.flatMap((entry) => {
       const signature = this.#decodeBase64(entry.slice(3));
-      if (!signature) {
-        throw new BountyWebhookError(
-          "invalid_signature_format",
-          "Bounty webhook signature is not valid base64",
-        );
-      }
-      signatures.push(signature);
+      return signature ? [signature] : [];
+    });
+    if (signatures.length === 0) {
+      throw new BountyWebhookError(
+        "invalid_signature_format",
+        "Bounty webhook signature is not valid base64",
+      );
     }
     const signedInput = this.#signedInput(
       webhookId,
@@ -148,17 +147,13 @@ export class WebhooksResource {
           Uint8Array.from(this.#secretBytes(secret)).buffer,
           { name: "HMAC", hash: "SHA-256" },
           false,
-          ["verify"],
+          ["sign"],
+        );
+        const expected = new Uint8Array(
+          await crypto.subtle.sign("HMAC", key, signedInput),
         );
         for (const signature of signatures) {
-          if (
-            await crypto.subtle.verify(
-              "HMAC",
-              key,
-              Uint8Array.from(signature).buffer,
-              signedInput,
-            )
-          ) {
+          if (this.#timingSafeEqual(expected, signature)) {
             verified = true;
           }
         }
@@ -201,6 +196,17 @@ export class WebhooksResource {
   #secretBytes(secret: string) {
     const encoded = secret.startsWith("whsec_") ? secret.slice(6) : secret;
     return this.#decodeBase64(encoded) ?? textEncoder.encode(encoded);
+  }
+
+  #timingSafeEqual(expected: Uint8Array, actual: Uint8Array) {
+    if (expected.byteLength !== actual.byteLength) {
+      return false;
+    }
+    let difference = 0;
+    for (let index = 0; index < expected.byteLength; index += 1) {
+      difference |= expected[index]! ^ actual[index]!;
+    }
+    return difference === 0;
   }
 
   #decodeBase64(value: string) {
