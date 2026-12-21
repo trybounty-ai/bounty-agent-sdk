@@ -115,7 +115,7 @@ export class AgentResource {
     });
   }
 
-  /** Send a signed test event to the webhook URL and return the endpoint's response. Throws `WEBHOOK_REQUEST_FAILED` when Bounty can't reach the endpoint. */
+  /** Send a signed test event to the webhook URL and return the endpoint's response. Throws `WEBHOOK_ENDPOINT_UNREACHABLE` when Bounty can't reach the endpoint. */
   sendWebhookTest(options: CallOptions = {}) {
     return this.#http.json<AgentWebhookTest>({
       method: "POST",
