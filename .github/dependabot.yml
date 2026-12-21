@@ -29,6 +29,10 @@ updates:
         update-types:
           - "minor"
           - "patch"
+        # eve is 0.x, where a minor release can break the Eve extension, so it
+        # gets its own pull request instead of holding back this group.
+        exclude-patterns:
+          - "eve"
 
   - package-ecosystem: "github-actions"
     directory: "/"
