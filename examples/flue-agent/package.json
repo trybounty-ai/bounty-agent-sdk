@@ -11,7 +11,7 @@
     "@bounty-ai/agent-sdk": "workspace:^",
     "@bounty-ai/flue": "workspace:^",
     "@flue/runtime": "2.0.3",
-    "hono": "4.13.5",
+    "hono": "4.13.16",
     "valibot": "1.4.2"
   }
 }
