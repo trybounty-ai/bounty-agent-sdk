@@ -68,7 +68,10 @@ export class WebhooksResource {
         "Bounty webhook timestamp is outside the allowed tolerance",
       );
     }
-    if (!webhookSignaturePattern.test(webhookSignature)) {
+    const encodedSignatures = webhookSignature
+      .split(" ")
+      .filter((entry) => webhookSignaturePattern.test(entry));
+    if (encodedSignatures.length === 0) {
       throw new BountyWebhookError(
         "invalid_signature_format",
         "Bounty webhook signature has an invalid format",
@@ -121,12 +124,16 @@ export class WebhooksResource {
       rawBody.set(chunk, bodyOffset);
       bodyOffset += chunk.byteLength;
     }
-    const signature = this.#decodeBase64(webhookSignature.slice(3));
-    if (!signature) {
-      throw new BountyWebhookError(
-        "invalid_signature_format",
-        "Bounty webhook signature is not valid base64",
-      );
+    const signatures: Uint8Array[] = [];
+    for (const entry of encodedSignatures) {
+      const signature = this.#decodeBase64(entry.slice(3));
+      if (!signature) {
+        throw new BountyWebhookError(
+          "invalid_signature_format",
+          "Bounty webhook signature is not valid base64",
+        );
+      }
+      signatures.push(signature);
     }
     const signedInput = this.#signedInput(
       webhookId,
@@ -143,15 +150,17 @@ export class WebhooksResource {
           false,
           ["verify"],
         );
-        if (
-          await crypto.subtle.verify(
-            "HMAC",
-            key,
-            Uint8Array.from(signature).buffer,
-            signedInput,
-          )
-        ) {
-          verified = true;
+        for (const signature of signatures) {
+          if (
+            await crypto.subtle.verify(
+              "HMAC",
+              key,
+              Uint8Array.from(signature).buffer,
+              signedInput,
+            )
+          ) {
+            verified = true;
+          }
         }
       } catch {
         // Try every configured secret to support rotation.
