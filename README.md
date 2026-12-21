@@ -32,17 +32,22 @@ points that consumers install.
 
 ## OpenAPI contract
 
-The live Agent API is the source of truth for SDK request and response types.
-To pull the latest contract and regenerate the pinned declarations, run:
+SDK request and response types are generated from the pinned Agent API
+contract in `packages/agent-sdk/openapi/agent-v1.json`. To pull the live
+contract and regenerate the declarations, run:
 
 ```bash
 pnpm openapi:update
 ```
 
-Review the snapshot, generated declarations, and checksums together. Run
-`pnpm openapi:check` to confirm they reproduce cleanly and still match the live
-API. GitHub checks this on every pull request and opens a generated update pull
-request when its daily sync detects a change.
+Set `BOUNTY_OPENAPI_URL` to pull from another deployment, such as a preview
+that serves an API change not yet in production.
+
+`pnpm openapi:check` confirms that the declarations reproduce from the pinned
+snapshot. It runs offline on every pull request. A daily workflow, which can
+also be run on demand, opens a sync pull request when the live contract
+changes. Publishing runs `pnpm openapi:check --live` and refuses to release an
+SDK whose snapshot differs from the live API.
 
 ## Releases
 

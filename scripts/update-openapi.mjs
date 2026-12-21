@@ -1,10 +1,8 @@
 import { writeFile } from "node:fs/promises";
 import {
-  checksumsURL,
   fetchOpenAPIContract,
   generatedURL,
   openapiURL,
-  renderOpenAPIChecksums,
   renderOpenAPITypes,
   serializeOpenAPIContract,
   sha256,
@@ -14,12 +12,10 @@ import {
 const contract = await fetchOpenAPIContract();
 const snapshotText = serializeOpenAPIContract(contract);
 const generatedText = await renderOpenAPITypes(snapshotText);
-const checksumsText = renderOpenAPIChecksums(snapshotText, generatedText);
 
 await Promise.all([
   writeFile(snapshotURL, snapshotText),
   writeFile(generatedURL, generatedText),
-  writeFile(checksumsURL, checksumsText),
 ]);
 
 console.log(

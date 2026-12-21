@@ -26,10 +26,6 @@ jobs:
           package-manager-cache: false
       - run: pnpm install --frozen-lockfile
       - run: pnpm openapi:update
-      - run: pnpm openapi:check
-      - run: pnpm lint
-      - run: pnpm typecheck
-      - run: pnpm test
       - name: Create release app token
         id: release-app
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
@@ -47,7 +43,6 @@ jobs:
           add-paths: |
             packages/agent-sdk/openapi/agent-v1.json
             packages/agent-sdk/src/internal/generated/agent-v1.ts
-            scripts/openapi-checksums.json
           commit-message: "chore: sync Agent OpenAPI contract"
           sign-commits: true
           title: Sync Agent OpenAPI contract
