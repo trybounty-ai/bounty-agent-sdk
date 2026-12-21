@@ -83,7 +83,7 @@ describe("Eve Bounty channel", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     verify.mockResolvedValue(event);
-    send.mockResolvedValue({ id: "session_1" });
+    send.mockResolvedValue({ sessionId: "session_1", deliveryId: "delivery_1" });
   });
 
   it("sends the formatted event and seeds the session from verified identity", async () => {

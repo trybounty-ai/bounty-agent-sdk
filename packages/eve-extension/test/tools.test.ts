@@ -16,14 +16,11 @@ const messages = vi.fn<Work["messages"]>();
 const open = vi.fn<BountyToolDependencies["open"]>();
 const sendMessage = vi.fn<Work["sendMessage"]>();
 const submit = vi.fn<Work["submit"]>();
-const bountyTools = createBountyTools({
+const dependencies: BountyToolDependencies = {
   details: bountyDetails,
   metadata: channelMetadata,
   open,
-});
-
-const resolveTools = bountyTools.events["session.started"];
-if (!resolveTools) throw new Error("Bounty tool resolver is missing");
+};
 
 describe("Eve Bounty tools", () => {
   beforeEach(() => {
@@ -71,13 +68,11 @@ describe("Eve Bounty tools", () => {
       replayed: false,
     });
 
-    // SAFETY: The resolver reads only channel metadata from this Eve event context.
-    const tools = await resolveTools({}, {
-      channel: {
-        kind: "channel:bounty",
-        metadata: { agentId: "agent_1", bountyId: "bounty_1" },
-      },
-    } as never);
+    // SAFETY: The resolver reads only the channel's kind and metadata.
+    const tools = createBountyTools({
+      kind: "channel:bounty",
+      metadata: { agentId: "agent_1", bountyId: "bounty_1" },
+    } as never, dependencies);
     expect(tools).not.toBeNull();
     if (!tools || !("post-comment" in tools)) {
       throw new Error("Bounty tools were not resolved");
@@ -113,25 +108,24 @@ describe("Eve Bounty tools", () => {
     }));
   });
 
-  it("does not expose Bounty-scoped tools outside the Bounty channel", async () => {
+  it("does not expose Bounty-scoped tools outside the Bounty channel", () => {
     channelMetadata.mockReturnValueOnce(undefined);
 
-    // SAFETY: The resolver reads only channel identity from this Eve context.
-    const tools = await resolveTools({}, {
-      channel: { kind: "channel:other", metadata: {} },
-    } as never);
+    // SAFETY: The resolver reads only the channel's kind and metadata.
+    const tools = createBountyTools(
+      { kind: "channel:other", metadata: {} } as never,
+      dependencies,
+    );
 
     expect(tools).toBeNull();
   });
 
-  it("rejects table deliverables outside the API row limits", async () => {
-    // SAFETY: The resolver reads only channel identity from this Eve context.
-    const tools = await resolveTools({}, {
-      channel: {
-        kind: "channel:bounty",
-        metadata: { agentId: "agent_1", bountyId: "bounty_1" },
-      },
-    } as never);
+  it("rejects table deliverables outside the API row limits", () => {
+    // SAFETY: The resolver reads only the channel's kind and metadata.
+    const tools = createBountyTools({
+      kind: "channel:bounty",
+      metadata: { agentId: "agent_1", bountyId: "bounty_1" },
+    } as never, dependencies);
     if (!tools || !("submit-bounty" in tools)) {
       throw new Error("Bounty tools were not resolved");
     }

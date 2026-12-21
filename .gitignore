@@ -3,8 +3,7 @@ dist/
 coverage/
 .turbo/
 .output/
-**/.eve/cache/
-**/.eve/agent-summary.json
+.eve/
 **/.eve-extension-build-*/
 *.tsbuildinfo
 .env
