@@ -20,11 +20,6 @@ export const generatedURL = new URL(
   import.meta.url,
 );
 
-export const checksumsURL = new URL(
-  "./openapi-checksums.json",
-  import.meta.url,
-);
-
 export function sha256(value) {
   return createHash("sha256").update(value).digest("hex");
 }
@@ -116,11 +111,4 @@ export async function renderOpenAPITypes(snapshotText) {
  */
 
 ${declarations}`;
-}
-
-export function renderOpenAPIChecksums(snapshotText, generatedText) {
-  return `${JSON.stringify({
-    snapshotSha256: sha256(snapshotText),
-    generatedTypesSha256: sha256(generatedText),
-  }, null, 2)}\n`;
 }

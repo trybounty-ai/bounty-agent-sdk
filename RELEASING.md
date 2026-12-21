@@ -20,6 +20,12 @@ to `main` selects one of two modes:
   that are not on npm yet and tags and releases the versions that have no git
   tag yet. Other merges publish nothing.
 
+Publishing first runs `pnpm release:check`, which fails when the pinned Agent
+OpenAPI snapshot differs from the live API, so an SDK that calls endpoints
+production does not serve yet is never published. Deploy the API change and
+run the workflow again. If the API moved on instead, run **Sync OpenAPI** and
+merge its pull request, which publishes on merge.
+
 Run the workflow manually from `main` to retry a failed publish. If a version
 reached npm but its tag or GitHub Release was not created, create them by hand;
 neither a new run nor a re-run creates them for versions already on npm.

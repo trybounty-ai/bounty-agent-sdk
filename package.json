@@ -17,10 +17,11 @@
     "test:package": "pnpm build && node scripts/test-packed-sdk.mjs",
     "typecheck": "turbo run typecheck",
     "openapi:check": "node scripts/check-openapi.mjs",
-    "openapi:update": "node scripts/update-openapi.mjs",
+    "openapi:generate": "node scripts/generate-openapi.mjs",
+    "openapi:update": "node scripts/fetch-openapi.mjs && pnpm openapi:generate",
     "changeset": "changeset",
     "version-packages": "changeset version",
-    "release:check": "pnpm openapi:check && pnpm lint && pnpm build && pnpm typecheck && pnpm test"
+    "release:check": "pnpm openapi:check --live && pnpm lint && pnpm build && pnpm typecheck && pnpm test"
   },
   "devDependencies": {
     "@changesets/cli": "3.2.0",
