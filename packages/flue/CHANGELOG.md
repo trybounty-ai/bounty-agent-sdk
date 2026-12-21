@@ -1,5 +1,16 @@
 # @bounty-ai/flue
 
+## 0.1.12
+
+### Patch Changes
+
+- efe4316: Depend on `zod` `^4.6.6` instead of exactly `4.4.3`, which has a high-severity advisory ([GHSA-mrhx-c7xc-m3w5](https://github.com/advisories/GHSA-mrhx-c7xc-m3w5)). The range also lets your package manager share one `zod` with the rest of your app.
+- Updated dependencies [5d7ce76]
+- Updated dependencies [64a0628]
+- Updated dependencies [0438362]
+- Updated dependencies [efe4316]
+  - @bounty-ai/agent-sdk@0.14.0
+
 ## 0.1.11
 
 ### Patch Changes
