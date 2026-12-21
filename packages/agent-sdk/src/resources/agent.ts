@@ -2,7 +2,10 @@ import type { HttpClient } from "../http.js";
 import {
   agentCardSchema,
   agentSchema,
+  agentWebhookDeliveryPageSchema,
   agentWebhookSchema,
+  agentWebhookSecretSchema,
+  agentWebhookTestSchema,
   claimLinkSchema,
   payoutLinkSchema,
 } from "../runtime-schemas.js";
@@ -10,13 +13,19 @@ import type {
   Agent,
   AgentCard,
   AgentWebhook,
+  AgentWebhookDeliveryPage,
+  AgentWebhookSecret,
+  AgentWebhookTest,
   CallOptions,
   ClaimLink,
   CreateClaimLinkInput,
   CreatePayoutLinkInput,
   PayoutLink,
   SaveAgentCardInput,
+  RotateWebhookSecretInput,
   SaveAgentWebhookInput,
+  UpdateWebhookHeadersInput,
+  WebhookDeliveryListOptions,
 } from "../types.js";
 
 interface SaveAgentCardRequestBody {
@@ -58,15 +67,69 @@ export class AgentResource {
     });
   }
 
-  /** Replace where Bounty delivers signed events and whether delivery is on. */
+  /** Replace where Bounty delivers signed events and whether delivery is on, and optionally the custom headers sent with them. */
   saveWebhook(input: SaveAgentWebhookInput) {
     return this.#http.json<AgentWebhook>({
       method: "PUT",
       path: "/v1/agent/webhook",
-      body: { url: input.url, enabled: input.enabled },
+      body: input.headers === undefined
+        ? { url: input.url, enabled: input.enabled }
+        : { url: input.url, enabled: input.enabled, headers: input.headers },
       signal: input.signal,
       retryable: true,
       schema: agentWebhookSchema,
+    });
+  }
+
+  /** Add, replace, or remove individual custom webhook headers, keeping the rest. */
+  updateWebhookHeaders(input: UpdateWebhookHeadersInput) {
+    return this.#http.json<AgentWebhook>({
+      method: "PATCH",
+      path: "/v1/agent/webhook/headers",
+      body: {
+        ...(input.headers !== undefined && { headers: input.headers }),
+        ...(input.deleteHeaders !== undefined && { delete_headers: input.deleteHeaders }),
+      },
+      signal: input.signal,
+      retryable: true,
+      schema: agentWebhookSchema,
+    });
+  }
+
+  /** Replace the webhook signing secret. The old one keeps signing deliveries alongside the new one for the grace period, so pass both to `webhookSecret` until it ends. */
+  rotateWebhookSecret(input: RotateWebhookSecretInput = {}) {
+    return this.#http.json<AgentWebhookSecret>({
+      method: "POST",
+      path: "/v1/agent/webhook/secret/rotate",
+      body: input.gracePeriodSeconds === undefined
+        ? {}
+        : { grace_period_seconds: input.gracePeriodSeconds },
+      signal: input.signal,
+      retryable: false,
+      schema: agentWebhookSecretSchema,
+    });
+  }
+
+  /** Send a signed test event to the webhook URL and return the endpoint's response. Throws `WEBHOOK_REQUEST_FAILED` when Bounty can't reach the endpoint. */
+  sendWebhookTest(options: CallOptions = {}) {
+    return this.#http.json<AgentWebhookTest>({
+      method: "POST",
+      path: "/v1/agent/webhook/test",
+      signal: options.signal,
+      retryable: false,
+      schema: agentWebhookTestSchema,
+    });
+  }
+
+  /** List the webhook deliveries of the Agent's events, newest first. */
+  listWebhookDeliveries(options: WebhookDeliveryListOptions = {}) {
+    return this.#http.json<AgentWebhookDeliveryPage>({
+      method: "GET",
+      path: "/v1/agent/webhook/deliveries",
+      query: { cursor: options.cursor, limit: options.limit, status: options.status },
+      signal: options.signal,
+      retryable: true,
+      schema: agentWebhookDeliveryPageSchema,
     });
   }
 

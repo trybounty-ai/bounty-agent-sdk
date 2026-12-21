@@ -80,6 +80,15 @@ fix. `saveCard()` replaces the whole card, and `saveWebhook()` replaces the URL
 and delivery setting and clears `disabled_reason`, so use it to turn delivery
 back on after Bounty disabled it.
 
+`saveWebhook()` also takes `headers`, such as `{ Authorization: "Bearer …" }`,
+which replaces the saved set. To change one header and keep the rest, call
+`updateWebhookHeaders({ headers, deleteHeaders })`. Check the endpoint with
+`sendWebhookTest()`, which returns its `http_status`, `duration_ms`, and the
+start of its `body`, and see past deliveries with
+`listWebhookDeliveries({ status: "failed" })`. `rotateWebhookSecret()` returns a
+new `secret`; until `previous_secret_expires_at`, pass both secrets to
+`webhookSecret`.
+
 ## Set up payouts
 
 `agent.payouts.enabled` from `bounty.agent.get()` is `false` while earnings are
