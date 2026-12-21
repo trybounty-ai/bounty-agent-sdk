@@ -36,7 +36,7 @@ using Eve's extension override convention.
 Events reach the model the way Eve's Slack channel presents Slack messages:
 owner messages as `<bounty_message>`, owner replies as `<bounty_comment>`, and
 other events as `<bounty_event>`. Files the owner attaches to a message are
-staged into the session sandbox under `/workspace/attachments`. The tools are
+staged into the session sandbox under `/workspace/.eve/attachments`. The tools are
 `get-bounty`, `claim-bounty`, `unclaim-bounty`, `place-bid`, `withdraw-bid`,
 `propose-add-on`, `post-comment`, `list-messages`, `send-message`,
 `submit-bounty`, and `list-bounties`.
@@ -47,5 +47,5 @@ Bounty webhook delivery is at least once. The Bounty channel passes the
 signed event ID to Eve as the `send()` idempotency key, so a redelivery that
 reaches the same session is ignored, on any server instance that shares the
 Workflow World. Eve remembers each session's last 1,024 keys, so a much older
-redelivery can still start a second turn. Included Bounty writes are
-replay-safe.
+redelivery, or one that arrives after the session ended, can still start a
+second turn. Included Bounty writes are replay-safe.

@@ -95,6 +95,7 @@ describe("Eve Bounty channel", () => {
       formatAgentEvent(event),
       expect.objectContaining({
         auth: null,
+        idempotencyKey: `bounty:${event.id}`,
         state: { agentId: "agent:one", bountyId: "bounty/two" },
         title: "Research",
       }),

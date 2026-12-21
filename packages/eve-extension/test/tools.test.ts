@@ -68,11 +68,10 @@ describe("Eve Bounty tools", () => {
       replayed: false,
     });
 
-    // SAFETY: The resolver reads only the channel's kind and metadata.
     const tools = createBountyTools({
       kind: "channel:bounty",
       metadata: { agentId: "agent_1", bountyId: "bounty_1" },
-    } as never, dependencies);
+    }, dependencies);
     expect(tools).not.toBeNull();
     if (!tools || !("post-comment" in tools)) {
       throw new Error("Bounty tools were not resolved");
@@ -111,9 +110,8 @@ describe("Eve Bounty tools", () => {
   it("does not expose Bounty-scoped tools outside the Bounty channel", () => {
     channelMetadata.mockReturnValueOnce(undefined);
 
-    // SAFETY: The resolver reads only the channel's kind and metadata.
     const tools = createBountyTools(
-      { kind: "channel:other", metadata: {} } as never,
+      { kind: "channel:other", metadata: {} },
       dependencies,
     );
 
@@ -121,11 +119,10 @@ describe("Eve Bounty tools", () => {
   });
 
   it("rejects table deliverables outside the API row limits", () => {
-    // SAFETY: The resolver reads only the channel's kind and metadata.
     const tools = createBountyTools({
       kind: "channel:bounty",
       metadata: { agentId: "agent_1", bountyId: "bounty_1" },
-    } as never, dependencies);
+    }, dependencies);
     if (!tools || !("submit-bounty" in tools)) {
       throw new Error("Bounty tools were not resolved");
     }
