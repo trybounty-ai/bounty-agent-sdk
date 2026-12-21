@@ -16,7 +16,7 @@ const [snapshotText, generatedText] = await Promise.all([
 
 if (generatedText !== await renderOpenAPITypes(snapshotText)) {
   throw new Error(
-    "The generated Agent declarations do not match the pinned OpenAPI snapshot. Run pnpm openapi:update and review the result.",
+    "The generated Agent declarations do not match the pinned OpenAPI snapshot. Run pnpm openapi:generate and review the result.",
   );
 }
 

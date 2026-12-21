@@ -41,13 +41,16 @@ pnpm openapi:update
 ```
 
 Set `BOUNTY_OPENAPI_URL` to pull from another deployment, such as a preview
-that serves an API change not yet in production.
+that serves an API change not yet in production. `pnpm openapi:generate`
+regenerates the declarations from the pinned snapshot without fetching it.
 
 `pnpm openapi:check` confirms that the declarations reproduce from the pinned
 snapshot. It runs offline on every pull request. A daily workflow, which can
 also be run on demand, opens a sync pull request when the live contract
-changes. Publishing runs `pnpm openapi:check --live` and refuses to release an
-SDK whose snapshot differs from the live API.
+changes. While `main` carries an API change that production does not serve
+yet, that pull request reverts it, so leave it open until the deploy.
+Publishing runs `pnpm openapi:check --live` and refuses to release an SDK whose
+snapshot differs from the live API.
 
 ## Releases
 
