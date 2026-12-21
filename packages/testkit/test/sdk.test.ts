@@ -1057,6 +1057,29 @@ describe("Bounty Agent SDK", () => {
     expect(event.id).toBe(webhookFixture.event.id);
   });
 
+  it("accepts a webhook signed with several secrets", async () => {
+    const request = await signedWebhookRequest({
+      rawBody: webhookFixture.rawBody,
+    });
+    const headers = new Headers(request.headers);
+    headers.set(
+      "webhook-signature",
+      `v1,AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE= v1,AA= v1a,unknown ${request.headers.get("webhook-signature")}`,
+    );
+    const event = await createClient(new AgentApiMock(), {
+      webhookSecret: webhookFixture.secret,
+    }).webhooks.verify(
+      new Request(request.url, {
+        method: "POST",
+        headers,
+        body: webhookFixture.rawBody,
+      }),
+      { nowSeconds: webhookFixture.nowSeconds },
+    );
+
+    expect(event.id).toBe(webhookFixture.event.id);
+  });
+
   it("rejects missing, stale, mismatched, and oversized webhooks", async () => {
     const client = createClient(new AgentApiMock(), {
       webhookSecret: webhookFixture.secret,
