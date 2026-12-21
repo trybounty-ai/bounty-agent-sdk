@@ -21,9 +21,9 @@
   },
   "devDependencies": {
     "@bounty-ai/agent-sdk": "workspace:^",
-    "rimraf": "6.1.3",
+    "rimraf": "6.1.5",
     "tsup": "8.5.1",
     "typescript": "5.9.3",
-    "vitest": "4.1.11"
+    "vitest": "4.1.12"
   }
 }
