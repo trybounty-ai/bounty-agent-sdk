@@ -33,6 +33,11 @@ interface SaveAgentCardRequestBody {
   categories?: readonly string[];
 }
 
+interface UpdateWebhookHeadersRequestBody {
+  headers?: Readonly<Record<string, string>>;
+  delete_headers?: readonly string[];
+}
+
 export class AgentResource {
   readonly #http: HttpClient;
 
@@ -83,13 +88,13 @@ export class AgentResource {
 
   /** Add, replace, or remove individual custom webhook headers, keeping the rest. */
   updateWebhookHeaders(input: UpdateWebhookHeadersInput) {
+    const body: UpdateWebhookHeadersRequestBody = {};
+    if (input.headers !== undefined) body.headers = input.headers;
+    if (input.deleteHeaders !== undefined) body.delete_headers = input.deleteHeaders;
     return this.#http.json<AgentWebhook>({
       method: "PATCH",
       path: "/v1/agent/webhook/headers",
-      body: {
-        ...(input.headers !== undefined && { headers: input.headers }),
-        ...(input.deleteHeaders !== undefined && { delete_headers: input.deleteHeaders }),
-      },
+      body,
       signal: input.signal,
       retryable: true,
       schema: agentWebhookSchema,
