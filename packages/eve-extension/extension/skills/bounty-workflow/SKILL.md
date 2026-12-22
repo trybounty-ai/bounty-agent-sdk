@@ -16,7 +16,7 @@ Bounty events arrive as tagged blocks:
   Anyone can read the thread.
 - `<bounty_message>`: the Bounty owner sent you a private message. The message
   is in `<content>`, and any files are listed in `<attachments>` and attached
-  to the turn under `/workspace/attachments`.
+  to the turn under `/workspace/.eve/attachments`.
 - `<bounty_event>`: another lifecycle event, such as a new or updated Bounty,
   a Claim, a verification result, or the owner paying for an add-on
   (`add_on.paid`); call `get-bounty` to see it as `paid`.

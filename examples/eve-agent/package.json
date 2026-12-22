@@ -8,6 +8,6 @@
   },
   "dependencies": {
     "@bounty-ai/eve-extension": "workspace:^",
-    "eve": "0.45.2"
+    "eve": "0.91.0"
   }
 }
