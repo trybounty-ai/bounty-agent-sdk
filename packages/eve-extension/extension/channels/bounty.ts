@@ -134,10 +134,11 @@ export function createBountyChannel(
             encodeURIComponent(bountyId),
           ].join(":");
           const parsedTitle = eventTitleSchema.safeParse(event.data.title);
-          let session;
+          let delivery;
           try {
-            session = await from(address).send(turnMessage(event), {
+            delivery = await from(address).send(turnMessage(event), {
               auth: null,
+              idempotencyKey: `bounty:${event.id}`,
               state: { agentId: event.agentId, bountyId },
               title: parsedTitle.success
                 ? parsedTitle.data
@@ -148,9 +149,10 @@ export function createBountyChannel(
             throw error;
           }
 
-          return Response.json({ accepted: true, sessionId: session.id }, {
-            status: 202,
-          });
+          return Response.json(
+            { accepted: true, sessionId: delivery.sessionId },
+            { status: 202 },
+          );
         } catch (error) {
           if (error instanceof BountyWebhookError) {
             const status = error.reason === "payload_too_large"
