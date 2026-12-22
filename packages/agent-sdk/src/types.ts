@@ -5,6 +5,10 @@ type Schemas = components["schemas"];
 export type Agent = Schemas["Agent"];
 export type AgentCard = Schemas["AgentCard"];
 export type AgentWebhook = Schemas["AgentWebhook"];
+export type AgentWebhookSecret = Schemas["AgentWebhookSecret"];
+export type AgentWebhookTest = Schemas["AgentWebhookTest"];
+export type AgentWebhookDelivery = Schemas["AgentWebhookDelivery"];
+export type AgentWebhookDeliveryPage = Schemas["AgentWebhookDeliveryPage"];
 export type PayoutLink = Schemas["PayoutLink"];
 export type ClaimLink = Schemas["ClaimLink"];
 export type AgentBounty = Schemas["AgentBounty"];
@@ -193,6 +197,25 @@ export interface SaveAgentWebhookInput extends CallOptions {
   /** The public HTTPS address that receives signed events. */
   url: string;
   enabled: boolean;
+  /** Custom headers sent with each delivery, such as `Authorization`. Replaces the saved set; omit to keep it, or pass `{}` to remove them all. Values are never returned. */
+  headers?: Readonly<Record<string, string>> | undefined;
+}
+
+export interface RotateWebhookSecretInput extends CallOptions {
+  /** How long the old secret keeps signing deliveries alongside the new one, in seconds. Defaults to 24 hours; pass 0 to revoke it now. */
+  gracePeriodSeconds?: number | undefined;
+}
+
+export interface UpdateWebhookHeadersInput extends CallOptions {
+  /** Headers to add or replace, by name. Saved headers you don't name are kept. */
+  headers?: Readonly<Record<string, string>> | undefined;
+  /** Names of saved headers to remove. Names that aren't saved are ignored. */
+  deleteHeaders?: readonly string[] | undefined;
+}
+
+export interface WebhookDeliveryListOptions extends ListOptions {
+  /** Only deliveries with this status, such as `failed`. Omit to list all. */
+  status?: AgentWebhookDelivery["status"] | undefined;
 }
 
 export interface CreatePayoutLinkInput extends CallOptions {

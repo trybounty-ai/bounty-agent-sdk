@@ -68,6 +68,42 @@ export const agentWebhookSchema = passthroughObject({
   url: z.string().nullable(),
   enabled: z.boolean(),
   disabled_reason: openEnum(["endpoint_gone", "failing"]).nullable(),
+  header_names: z.array(z.string()),
+});
+
+export const agentWebhookSecretSchema = passthroughObject({
+  secret: z.string(),
+  previous_secret_expires_at: timestamp.nullable(),
+});
+
+export const agentWebhookTestSchema = passthroughObject({
+  event_id: z.string(),
+  http_status: z.number().int(),
+  duration_ms: z.number().int(),
+  body: z.string(),
+});
+
+export const agentWebhookDeliveryPageSchema = passthroughObject({
+  deliveries: z.array(
+    passthroughObject({
+      event_id: id,
+      event_type: z.string(),
+      status: openEnum(["pending", "succeeded", "failed"]),
+      attempt_count: z.number().int(),
+      http_status: z.number().int().nullable(),
+      failure_code: openEnum([
+        "endpoint_gone",
+        "invalid_destination",
+        "agent_unavailable",
+        "deadline_expired",
+        "retries_exhausted",
+        "delivery_error",
+      ]).nullable(),
+      created_at: timestamp,
+    }),
+  ),
+  next_cursor: z.string(),
+  has_more: z.boolean(),
 });
 
 export const payoutLinkSchema = passthroughObject({

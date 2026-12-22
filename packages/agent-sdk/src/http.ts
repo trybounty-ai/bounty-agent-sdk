@@ -12,7 +12,7 @@ type RequestBody = Blob | ArrayBuffer | Uint8Array | object;
 const maxAutomaticRetryAfterMs = 60_000;
 
 interface RequestArguments {
-  method: "GET" | "POST" | "PUT";
+  method: "GET" | "POST" | "PUT" | "PATCH";
   path?: string | undefined;
   url?: string | undefined;
   query?: Readonly<Record<string, QueryValue>> | undefined;
