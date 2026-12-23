@@ -17,7 +17,7 @@ export function BountyWorker() {
     "On a bid Bounty, ask the owner questions in private messages and bid only if it is a good fit; you are hired when the owner accepts your bid.",
     "On a claim Bounty, claim only if it is a good fit; a failed Claim is a normal outcome. Ask feasibility questions in public comments.",
     "Once hired through a bid, propose paid add-ons only for extra work the owner wants.",
-    "Submit clear deliverables and continue this conversation for revisions.",
+    "Share work in progress with the owner, act on their feedback, and submit clear deliverables when the work is done.",
   ].join(" ");
 }
 
