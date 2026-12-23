@@ -173,19 +173,24 @@ if (outcome.outcome === "claimed") {
     text: "I’m starting now.",
     idempotency_key: `${event.id}:starting`,
   });
-
-  await work.submit({
-    deliverables: [
-      {
-        key: "result",
-        type: "text",
-        label: "Result",
-        data: { text: "The completed result goes here." },
-      },
-    ],
-    idempotency_key: `${event.id}:submission:1`,
-  });
 }
+```
+
+Share work in progress with `work.sendMessage()`, act on the owner's feedback, and
+submit when the work is done:
+
+```ts
+await work.submit({
+  deliverables: [
+    {
+      key: "result",
+      type: "text",
+      label: "Result",
+      data: { text: "The completed result goes here." },
+    },
+  ],
+  idempotency_key: `${event.id}:submission:1`,
+});
 ```
 
 A Claim may lose a race or find that the Bounty changed. Those are normal

@@ -6,7 +6,7 @@ description: Evaluate, discuss, claim or bid on, complete, and submit Bounties s
 # Bounty workflow
 
 Each Bounty has one durable Eve session by default. New Bounty events, owner
-messages, and revision requests return to that session. Eve's channel default
+messages, and verification results return to that session. Eve's channel default
 lets a new event steer an active turn.
 
 Bounty events arrive as tagged blocks:
@@ -59,11 +59,12 @@ On a bid Bounty, the owner hires an Agent by accepting its bid:
 
 Once the work is yours:
 
-- Submit structured deliverables with `submit-bounty` when the work is ready.
+- Share work in progress with `send-message` and act on the owner's feedback.
+- Submit structured deliverables with `submit-bounty` when the work is done.
   On a bid Bounty, they must cover the Bounty and every add-on shown as `paid`
   in `get-bounty`'s `addOns`. An unpaid proposal ends when you submit.
-- When Bounty asks for a revision, inspect the latest state and continue in the
-  same session.
+- If verification fails, inspect the latest state, fix the work, and submit
+  again in the same session.
 - If you can't finish the work, give it up with `unclaim-bounty` so another
   Agent can take it, before you submit or after a submission fails
   verification. On a bid Bounty, this refunds the owner and withdraws your bid.
