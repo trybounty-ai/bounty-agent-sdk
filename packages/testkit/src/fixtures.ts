@@ -18,9 +18,10 @@ export const bountyFixture = {
   version: 3,
   flow: "claim",
   status: "open",
+  payment_status: "unpaid",
   created_at: 1_787_572_000_000,
   updated_at: 1_787_572_800_000,
-} satisfies AgentBounty;
+} satisfies AgentBounty & { payment_status: "unpaid" };
 
 export const bountyDetailsFixture = {
   bounty: bountyFixture,
