@@ -536,8 +536,8 @@ packages:
     peerDependencies:
       hono: ^4 || ^5.0.0-0
 
-  '@isaacs/nonrecursive-glob-match@1.1.4':
-    resolution: {integrity: sha512-uzApiJumFUl2ealpVFR+2rT69BuL0SXGLJk6IXVuLhMeBJL6ueUD21fMFnXnU5BqUlkWy4zVfQsxlIzTidyNEg==}
+  '@isaacs/nonrecursive-glob-match@1.1.15':
+    resolution: {integrity: sha512-k5L4bTNYePBv0vodIwXOLYyhJRHKI+V0imNgqVNZSAPf7m7Lsrt+4LwmiPAUAkFeNl/d5/V9c59S/IPSreedNg==}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -1440,8 +1440,8 @@ packages:
     resolution: {integrity: sha512-GJFyXMzBJ0PsoY25fwFlo/M8emO5n0w5U6GO3bCFD/5mwuxxOwptAacGM4seBPEe3A7pATofYDbdjB/xNtXTFw==}
     engines: {node: '>=20.20.0'}
 
-  glob@15.0.7:
-    resolution: {integrity: sha512-djkF0WtMMPdjqFuckggCMKQ+xPHwiEbJ2K6hx9HkhRvE3DVdnBHXTfacKmsvpr5g26+vviJYDysrU8WeDwygmw==}
+  glob@15.0.20:
+    resolution: {integrity: sha512-zbhDoU5polLwHCs+HMtGxj9JmcOtIu/hZu1nJ2l5HPpG/63m5/RN+hxbbrkQ482YYTgcOLiU0XL8tTuHACVrzQ==}
     engines: {node: 20 || >=22}
 
   google-auth-library@10.9.1:
@@ -1667,8 +1667,8 @@ packages:
     resolution: {integrity: sha512-OqbOk5oEQeAZ8WXWydlu9HJjz9WVdEIvamMCcXmuqUYjTknH/sqsWvhQ3vgwKFRR1HpjvNBKQ37nbJgYzGqGcg==}
     engines: {node: '>=6'}
 
-  minimatch@11.0.15:
-    resolution: {integrity: sha512-L/XAHCdt0oIB4bHqDAg6NpWGNYJ31chVkNcTWl22hmYikJGieeRpGIYQzQ4a59mI+T7++Zyb325wA3dhB4mhAQ==}
+  minimatch@11.0.33:
+    resolution: {integrity: sha512-c3tJtUdqWVMukGJK5Zuw5Ch4dWm3iUYV6+dnHEiAoXedMbXpXBJiP21ZOiUOlYQmsgvORlVZih5gVlDqGQ0ddw==}
     engines: {node: 20 || >=22}
 
   minimatch@5.1.9:
@@ -1760,6 +1760,7 @@ packages:
 
   openapi-typescript@7.13.0:
     resolution: {integrity: sha512-EFP392gcqXS7ntPvbhBzbF8TyBA+baIYEm791Hy5YkjDYKTnk/Tn5OQeKm5BIZvJihpp8Zzr4hzx0Irde1LNGQ==}
+    deprecated: openapi-typescript is in maintenance mode, and will not be getting any new updates or security fixes. please move to an alternative package.
     hasBin: true
     peerDependencies:
       typescript: ^5.x
@@ -1806,8 +1807,8 @@ packages:
     resolution: {integrity: sha512-ojmeN0qd+y0jszEtoY48r0Peq5dwMEkIlCOu6Q5f41lfkswXuKtYrhgoTpLnyIcHm24Uhqx+5Tqm2InSwLhE6Q==}
     engines: {node: '>=8'}
 
-  path-scurry@4.1.2:
-    resolution: {integrity: sha512-oq4e9nNEdqaaFQVKfx2agcXj8kQbUq0R3dHXYuI5vOUfDKgCamsNKqvpeEaCTJa2MkYSvsfH9s2RH0CSIzoBug==}
+  path-scurry@4.1.8:
+    resolution: {integrity: sha512-Mv6fY5Eyc8PaF4BzBYbAWaTzpcF8nEzFF9O6hRVuiPI7TdJg5HYVtqgkilP8HbGAHpfHzI5jtlaB8GDKFMAr3Q==}
     engines: {node: 20 || >=22}
 
   pathe@2.0.3:
@@ -2779,7 +2780,7 @@ snapshots:
     dependencies:
       hono: 4.13.27
 
-  '@isaacs/nonrecursive-glob-match@1.1.4': {}
+  '@isaacs/nonrecursive-glob-match@1.1.15': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
@@ -3431,10 +3432,10 @@ snapshots:
     dependencies:
       resolve-pkg-maps: 1.0.0
 
-  glob@15.0.7:
+  glob@15.0.20:
     dependencies:
-      minimatch: 11.0.15
-      path-scurry: 4.1.2
+      minimatch: 11.0.33
+      path-scurry: 4.1.8
 
   google-auth-library@10.9.1(supports-color@10.2.2):
     dependencies:
@@ -3622,9 +3623,9 @@ snapshots:
 
   mimic-fn@2.1.0: {}
 
-  minimatch@11.0.15:
+  minimatch@11.0.33:
     dependencies:
-      '@isaacs/nonrecursive-glob-match': 1.1.4
+      '@isaacs/nonrecursive-glob-match': 1.1.15
       brace-expansion: 5.1.6
 
   minimatch@5.1.9:
@@ -3763,7 +3764,7 @@ snapshots:
 
   path-key@3.1.1: {}
 
-  path-scurry@4.1.2: {}
+  path-scurry@4.1.8: {}
 
   pathe@2.0.3: {}
 
@@ -3826,7 +3827,7 @@ snapshots:
 
   rimraf@6.1.5:
     dependencies:
-      glob: 15.0.7
+      glob: 15.0.20
       package-json-from-dist: 1.0.1
 
   rolldown-plugin-dts@0.31.2(rolldown@1.5.1)(typescript@6.0.3):
