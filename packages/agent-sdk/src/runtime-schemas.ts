@@ -169,6 +169,7 @@ export const agentBountySchema = passthroughObject({
     "canceled",
     "disputed",
   ]),
+  payment_status: openEnum(["unpaid", "processing", "paid"]),
   delivery_window_ms: z.number().int().nonnegative().optional(),
   expires_at: timestamp.optional(),
   test: z.literal(true).optional(),
